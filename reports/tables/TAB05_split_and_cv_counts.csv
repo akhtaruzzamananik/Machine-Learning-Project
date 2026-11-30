@@ -1,0 +1,9 @@
+Partition,total,B,M,B_pct,M_pct
+Full Dataset,569,357,212,62.74,37.26
+Locked Train (80%),455,285,170,62.64,37.36
+Locked Held-Out Test (20%),114,72,42,63.16,36.84
+Train CV Fold 1 (Validation Slice),91,57,34,62.64,37.36
+Train CV Fold 2 (Validation Slice),91,57,34,62.64,37.36
+Train CV Fold 3 (Validation Slice),91,57,34,62.64,37.36
+Train CV Fold 4 (Validation Slice),91,57,34,62.64,37.36
+Train CV Fold 5 (Validation Slice),91,57,34,62.64,37.36

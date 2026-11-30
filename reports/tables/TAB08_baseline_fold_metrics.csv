@@ -1,0 +1,41 @@
+run_id,model,family,fold,n_val,tp,fn,tn,fp,accuracy,malignant_precision,malignant_recall_sensitivity,specificity,malignant_f1,roc_auc
+RUN001,Logistic Regression,Linear / statistical,1,91,32,2,56,1,0.967,0.9697,0.9412,0.9825,0.9552,0.9897
+RUN001,Logistic Regression,Linear / statistical,2,91,32,2,57,0,0.978,1.0,0.9412,1.0,0.9697,0.9933
+RUN001,Logistic Regression,Linear / statistical,3,91,33,1,55,2,0.967,0.9429,0.9706,0.9649,0.9565,0.9964
+RUN001,Logistic Regression,Linear / statistical,4,91,32,2,57,0,0.978,1.0,0.9412,1.0,0.9697,0.999
+RUN001,Logistic Regression,Linear / statistical,5,91,33,1,56,1,0.978,0.9706,0.9706,0.9825,0.9706,0.9995
+RUN002,K-Nearest Neighbours,Distance-based,1,91,29,5,56,1,0.9341,0.9667,0.8529,0.9825,0.9062,0.9636
+RUN002,K-Nearest Neighbours,Distance-based,2,91,31,3,57,0,0.967,1.0,0.9118,1.0,0.9538,0.9505
+RUN002,K-Nearest Neighbours,Distance-based,3,91,31,3,56,1,0.956,0.9688,0.9118,0.9825,0.9394,0.9948
+RUN002,K-Nearest Neighbours,Distance-based,4,91,30,4,57,0,0.956,1.0,0.8824,1.0,0.9375,0.9964
+RUN002,K-Nearest Neighbours,Distance-based,5,91,33,1,57,0,0.989,1.0,0.9706,1.0,0.9851,0.9817
+RUN003,Support Vector Machine,Kernel-based,1,91,32,2,55,2,0.956,0.9412,0.9412,0.9649,0.9412,0.9794
+RUN003,Support Vector Machine,Kernel-based,2,91,32,2,55,2,0.956,0.9412,0.9412,0.9649,0.9412,0.9954
+RUN003,Support Vector Machine,Kernel-based,3,91,34,0,56,1,0.989,0.9714,1.0,0.9825,0.9855,0.999
+RUN003,Support Vector Machine,Kernel-based,4,91,31,3,57,0,0.967,1.0,0.9118,1.0,0.9538,0.9995
+RUN003,Support Vector Machine,Kernel-based,5,91,33,1,57,0,0.989,1.0,0.9706,1.0,0.9851,0.999
+RUN004,Decision Tree,Tree-based,1,91,24,10,55,2,0.8681,0.9231,0.7059,0.9649,0.8,0.8354
+RUN004,Decision Tree,Tree-based,2,91,30,4,54,3,0.9231,0.9091,0.8824,0.9474,0.8955,0.9149
+RUN004,Decision Tree,Tree-based,3,91,29,5,53,4,0.9011,0.8788,0.8529,0.9298,0.8657,0.8914
+RUN004,Decision Tree,Tree-based,4,91,30,4,56,1,0.9451,0.9677,0.8824,0.9825,0.9231,0.9324
+RUN004,Decision Tree,Tree-based,5,91,33,1,52,5,0.9341,0.8684,0.9706,0.9123,0.9167,0.9414
+RUN005,Random Forest,Ensemble (bagging),1,91,30,4,55,2,0.9341,0.9375,0.8824,0.9649,0.9091,0.9634
+RUN005,Random Forest,Ensemble (bagging),2,91,29,5,56,1,0.9341,0.9667,0.8529,0.9825,0.9062,0.9881
+RUN005,Random Forest,Ensemble (bagging),3,91,33,1,55,2,0.967,0.9429,0.9706,0.9649,0.9565,0.9979
+RUN005,Random Forest,Ensemble (bagging),4,91,33,1,56,1,0.978,0.9706,0.9706,0.9825,0.9706,0.9974
+RUN005,Random Forest,Ensemble (bagging),5,91,33,1,56,1,0.978,0.9706,0.9706,0.9825,0.9706,0.999
+RUN006,Extra Trees,Ensemble (randomized trees),1,91,31,3,55,2,0.9451,0.9394,0.9118,0.9649,0.9254,0.9659
+RUN006,Extra Trees,Ensemble (randomized trees),2,91,30,4,57,0,0.956,1.0,0.8824,1.0,0.9375,0.9871
+RUN006,Extra Trees,Ensemble (randomized trees),3,91,33,1,56,1,0.978,0.9706,0.9706,0.9825,0.9706,0.9979
+RUN006,Extra Trees,Ensemble (randomized trees),4,91,30,4,57,0,0.956,1.0,0.8824,1.0,0.9375,0.9987
+RUN006,Extra Trees,Ensemble (randomized trees),5,91,33,1,57,0,0.989,1.0,0.9706,1.0,0.9851,0.9985
+RUN007,Gradient Boosting,Ensemble (boosting),1,91,29,5,55,2,0.9231,0.9355,0.8529,0.9649,0.8923,0.9734
+RUN007,Gradient Boosting,Ensemble (boosting),2,91,29,5,56,1,0.9341,0.9667,0.8529,0.9825,0.9062,0.9881
+RUN007,Gradient Boosting,Ensemble (boosting),3,91,33,1,54,3,0.956,0.9167,0.9706,0.9474,0.9429,0.9979
+RUN007,Gradient Boosting,Ensemble (boosting),4,91,32,2,55,2,0.956,0.9412,0.9412,0.9649,0.9412,0.9974
+RUN007,Gradient Boosting,Ensemble (boosting),5,91,33,1,53,4,0.9451,0.8919,0.9706,0.9298,0.9296,0.9959
+RUN008,MLP Classifier,Neural network,1,91,32,2,56,1,0.967,0.9697,0.9412,0.9825,0.9552,0.9871
+RUN008,MLP Classifier,Neural network,2,91,32,2,56,1,0.967,0.9697,0.9412,0.9825,0.9552,0.9938
+RUN008,MLP Classifier,Neural network,3,91,34,0,57,0,1.0,1.0,1.0,1.0,1.0,1.0
+RUN008,MLP Classifier,Neural network,4,91,33,1,56,1,0.978,0.9706,0.9706,0.9825,0.9706,0.9995
+RUN008,MLP Classifier,Neural network,5,91,33,1,56,1,0.978,0.9706,0.9706,0.9825,0.9706,0.9974

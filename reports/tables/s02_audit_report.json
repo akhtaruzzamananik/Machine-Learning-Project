@@ -1,0 +1,551 @@
+{
+  "environment": {
+    "python_version": "3.14.6",
+    "pandas_version": "3.1.1",
+    "numpy_version": "2.5.5",
+    "matplotlib_version": "3.11.2",
+    "seaborn_version": "0.13.2"
+  },
+  "audit": {
+    "metadata": {
+      "dataset_id": "DS001",
+      "source_path": "D:\\Machine Learning Project\\data\\raw\\extracted\\wdbc.data",
+      "source_sha256": "D606AF411F3E5BE8A317A5A8B652B425AAF0FF38CA683D5327FFFF94C3695F4A",
+      "hash_matches_verified_uci": true,
+      "encoding": "ascii",
+      "delimiter": ",",
+      "n_rows": 569,
+      "n_columns": 32,
+      "n_predictors": 30,
+      "id_column": "id",
+      "target_column": "diagnosis",
+      "positive_class": "M",
+      "class_counts": {
+        "B": 357,
+        "M": 212
+      }
+    },
+    "schema_verification": {
+      "matches_wdbc_names_row_count_569": true,
+      "matches_wdbc_names_total_cols_32": true,
+      "matches_wdbc_names_predictors_30": true,
+      "matches_wdbc_names_class_counts_B357_M212": true,
+      "class_proportions_pct": {
+        "B": 62.74,
+        "M": 37.26
+      },
+      "id_excluded_from_predictors": true,
+      "dtypes": {
+        "id": "int64",
+        "diagnosis": "string",
+        "radius_mean": "float64",
+        "texture_mean": "float64",
+        "perimeter_mean": "float64",
+        "area_mean": "float64",
+        "smoothness_mean": "float64",
+        "compactness_mean": "float64",
+        "concavity_mean": "float64",
+        "concave_points_mean": "float64",
+        "symmetry_mean": "float64",
+        "fractal_dimension_mean": "float64",
+        "radius_se": "float64",
+        "texture_se": "float64",
+        "perimeter_se": "float64",
+        "area_se": "float64",
+        "smoothness_se": "float64",
+        "compactness_se": "float64",
+        "concavity_se": "float64",
+        "concave_points_se": "float64",
+        "symmetry_se": "float64",
+        "fractal_dimension_se": "float64",
+        "radius_worst": "float64",
+        "texture_worst": "float64",
+        "perimeter_worst": "float64",
+        "area_worst": "float64",
+        "smoothness_worst": "float64",
+        "compactness_worst": "float64",
+        "concavity_worst": "float64",
+        "concave_points_worst": "float64",
+        "symmetry_worst": "float64",
+        "fractal_dimension_worst": "float64"
+      }
+    },
+    "quality_audit": {
+      "total_missing_values": 0,
+      "missing_per_column": {
+        "id": 0,
+        "diagnosis": 0,
+        "radius_mean": 0,
+        "texture_mean": 0,
+        "perimeter_mean": 0,
+        "area_mean": 0,
+        "smoothness_mean": 0,
+        "compactness_mean": 0,
+        "concavity_mean": 0,
+        "concave_points_mean": 0,
+        "symmetry_mean": 0,
+        "fractal_dimension_mean": 0,
+        "radius_se": 0,
+        "texture_se": 0,
+        "perimeter_se": 0,
+        "area_se": 0,
+        "smoothness_se": 0,
+        "compactness_se": 0,
+        "concavity_se": 0,
+        "concave_points_se": 0,
+        "symmetry_se": 0,
+        "fractal_dimension_se": 0,
+        "radius_worst": 0,
+        "texture_worst": 0,
+        "perimeter_worst": 0,
+        "area_worst": 0,
+        "smoothness_worst": 0,
+        "compactness_worst": 0,
+        "concavity_worst": 0,
+        "concave_points_worst": 0,
+        "symmetry_worst": 0,
+        "fractal_dimension_worst": 0
+      },
+      "total_nonfinite_values": 0,
+      "total_negative_predictor_values": 0,
+      "zero_value_columns": {
+        "concavity_mean": 13,
+        "concave_points_mean": 13,
+        "concavity_se": 13,
+        "concave_points_se": 13,
+        "concavity_worst": 13,
+        "concave_points_worst": 13
+      },
+      "unique_ids": 569,
+      "duplicate_ids": 0,
+      "exact_duplicate_rows": 0,
+      "duplicate_predictor_vectors": 0,
+      "iqr_outlier_summary": {
+        "radius_mean": {
+          "min": 6.981,
+          "q1": 11.7,
+          "median": 13.37,
+          "q3": 15.78,
+          "max": 28.11,
+          "iqr": 4.08,
+          "n_below_1_5_iqr": 0,
+          "n_above_1_5_iqr": 14,
+          "n_total_iqr_flagged": 14,
+          "pct_iqr_flagged": 2.46
+        },
+        "texture_mean": {
+          "min": 9.71,
+          "q1": 16.17,
+          "median": 18.84,
+          "q3": 21.8,
+          "max": 39.28,
+          "iqr": 5.629999999999999,
+          "n_below_1_5_iqr": 0,
+          "n_above_1_5_iqr": 7,
+          "n_total_iqr_flagged": 7,
+          "pct_iqr_flagged": 1.23
+        },
+        "perimeter_mean": {
+          "min": 43.79,
+          "q1": 75.17,
+          "median": 86.24,
+          "q3": 104.1,
+          "max": 188.5,
+          "iqr": 28.929999999999993,
+          "n_below_1_5_iqr": 0,
+          "n_above_1_5_iqr": 13,
+          "n_total_iqr_flagged": 13,
+          "pct_iqr_flagged": 2.28
+        },
+        "area_mean": {
+          "min": 143.5,
+          "q1": 420.3,
+          "median": 551.1,
+          "q3": 782.7,
+          "max": 2501.0,
+          "iqr": 362.40000000000003,
+          "n_below_1_5_iqr": 0,
+          "n_above_1_5_iqr": 25,
+          "n_total_iqr_flagged": 25,
+          "pct_iqr_flagged": 4.39
+        },
+        "smoothness_mean": {
+          "min": 0.05263,
+          "q1": 0.08637,
+          "median": 0.09587,
+          "q3": 0.1053,
+          "max": 0.1634,
+          "iqr": 0.018930000000000002,
+          "n_below_1_5_iqr": 1,
+          "n_above_1_5_iqr": 5,
+          "n_total_iqr_flagged": 6,
+          "pct_iqr_flagged": 1.05
+        },
+        "compactness_mean": {
+          "min": 0.01938,
+          "q1": 0.06492,
+          "median": 0.09263,
+          "q3": 0.1304,
+          "max": 0.3454,
+          "iqr": 0.06547999999999998,
+          "n_below_1_5_iqr": 0,
+          "n_above_1_5_iqr": 16,
+          "n_total_iqr_flagged": 16,
+          "pct_iqr_flagged": 2.81
+        },
+        "concavity_mean": {
+          "min": 0.0,
+          "q1": 0.02956,
+          "median": 0.06154,
+          "q3": 0.1307,
+          "max": 0.4268,
+          "iqr": 0.10114000000000001,
+          "n_below_1_5_iqr": 0,
+          "n_above_1_5_iqr": 18,
+          "n_total_iqr_flagged": 18,
+          "pct_iqr_flagged": 3.16
+        },
+        "concave_points_mean": {
+          "min": 0.0,
+          "q1": 0.02031,
+          "median": 0.0335,
+          "q3": 0.074,
+          "max": 0.2012,
+          "iqr": 0.053689999999999995,
+          "n_below_1_5_iqr": 0,
+          "n_above_1_5_iqr": 10,
+          "n_total_iqr_flagged": 10,
+          "pct_iqr_flagged": 1.76
+        },
+        "symmetry_mean": {
+          "min": 0.106,
+          "q1": 0.1619,
+          "median": 0.1792,
+          "q3": 0.1957,
+          "max": 0.304,
+          "iqr": 0.033800000000000024,
+          "n_below_1_5_iqr": 1,
+          "n_above_1_5_iqr": 14,
+          "n_total_iqr_flagged": 15,
+          "pct_iqr_flagged": 2.64
+        },
+        "fractal_dimension_mean": {
+          "min": 0.04996,
+          "q1": 0.0577,
+          "median": 0.06154,
+          "q3": 0.06612,
+          "max": 0.09744,
+          "iqr": 0.008419999999999997,
+          "n_below_1_5_iqr": 0,
+          "n_above_1_5_iqr": 15,
+          "n_total_iqr_flagged": 15,
+          "pct_iqr_flagged": 2.64
+        },
+        "radius_se": {
+          "min": 0.1115,
+          "q1": 0.2324,
+          "median": 0.3242,
+          "q3": 0.4789,
+          "max": 2.873,
+          "iqr": 0.2465,
+          "n_below_1_5_iqr": 0,
+          "n_above_1_5_iqr": 38,
+          "n_total_iqr_flagged": 38,
+          "pct_iqr_flagged": 6.68
+        },
+        "texture_se": {
+          "min": 0.3602,
+          "q1": 0.8339,
+          "median": 1.108,
+          "q3": 1.474,
+          "max": 4.885,
+          "iqr": 0.6401,
+          "n_below_1_5_iqr": 0,
+          "n_above_1_5_iqr": 20,
+          "n_total_iqr_flagged": 20,
+          "pct_iqr_flagged": 3.51
+        },
+        "perimeter_se": {
+          "min": 0.757,
+          "q1": 1.606,
+          "median": 2.287,
+          "q3": 3.357,
+          "max": 21.98,
+          "iqr": 1.7510000000000001,
+          "n_below_1_5_iqr": 0,
+          "n_above_1_5_iqr": 38,
+          "n_total_iqr_flagged": 38,
+          "pct_iqr_flagged": 6.68
+        },
+        "area_se": {
+          "min": 6.802,
+          "q1": 17.85,
+          "median": 24.53,
+          "q3": 45.19,
+          "max": 542.2,
+          "iqr": 27.339999999999996,
+          "n_below_1_5_iqr": 0,
+          "n_above_1_5_iqr": 65,
+          "n_total_iqr_flagged": 65,
+          "pct_iqr_flagged": 11.42
+        },
+        "smoothness_se": {
+          "min": 0.001713,
+          "q1": 0.005169,
+          "median": 0.00638,
+          "q3": 0.008146,
+          "max": 0.03113,
+          "iqr": 0.0029770000000000005,
+          "n_below_1_5_iqr": 0,
+          "n_above_1_5_iqr": 30,
+          "n_total_iqr_flagged": 30,
+          "pct_iqr_flagged": 5.27
+        },
+        "compactness_se": {
+          "min": 0.002252,
+          "q1": 0.01308,
+          "median": 0.02045,
+          "q3": 0.03245,
+          "max": 0.1354,
+          "iqr": 0.01937,
+          "n_below_1_5_iqr": 0,
+          "n_above_1_5_iqr": 28,
+          "n_total_iqr_flagged": 28,
+          "pct_iqr_flagged": 4.92
+        },
+        "concavity_se": {
+          "min": 0.0,
+          "q1": 0.01509,
+          "median": 0.02589,
+          "q3": 0.04205,
+          "max": 0.396,
+          "iqr": 0.026959999999999998,
+          "n_below_1_5_iqr": 0,
+          "n_above_1_5_iqr": 22,
+          "n_total_iqr_flagged": 22,
+          "pct_iqr_flagged": 3.87
+        },
+        "concave_points_se": {
+          "min": 0.0,
+          "q1": 0.007638,
+          "median": 0.01093,
+          "q3": 0.01471,
+          "max": 0.05279,
+          "iqr": 0.007072000000000001,
+          "n_below_1_5_iqr": 0,
+          "n_above_1_5_iqr": 19,
+          "n_total_iqr_flagged": 19,
+          "pct_iqr_flagged": 3.34
+        },
+        "symmetry_se": {
+          "min": 0.007882,
+          "q1": 0.01516,
+          "median": 0.01873,
+          "q3": 0.02348,
+          "max": 0.07895,
+          "iqr": 0.008320000000000001,
+          "n_below_1_5_iqr": 0,
+          "n_above_1_5_iqr": 27,
+          "n_total_iqr_flagged": 27,
+          "pct_iqr_flagged": 4.75
+        },
+        "fractal_dimension_se": {
+          "min": 0.0008948,
+          "q1": 0.002248,
+          "median": 0.003187,
+          "q3": 0.004558,
+          "max": 0.02984,
+          "iqr": 0.0023100000000000004,
+          "n_below_1_5_iqr": 0,
+          "n_above_1_5_iqr": 28,
+          "n_total_iqr_flagged": 28,
+          "pct_iqr_flagged": 4.92
+        },
+        "radius_worst": {
+          "min": 7.93,
+          "q1": 13.01,
+          "median": 14.97,
+          "q3": 18.79,
+          "max": 36.04,
+          "iqr": 5.779999999999999,
+          "n_below_1_5_iqr": 0,
+          "n_above_1_5_iqr": 17,
+          "n_total_iqr_flagged": 17,
+          "pct_iqr_flagged": 2.99
+        },
+        "texture_worst": {
+          "min": 12.02,
+          "q1": 21.08,
+          "median": 25.41,
+          "q3": 29.72,
+          "max": 49.54,
+          "iqr": 8.64,
+          "n_below_1_5_iqr": 0,
+          "n_above_1_5_iqr": 5,
+          "n_total_iqr_flagged": 5,
+          "pct_iqr_flagged": 0.88
+        },
+        "perimeter_worst": {
+          "min": 50.41,
+          "q1": 84.11,
+          "median": 97.66,
+          "q3": 125.4,
+          "max": 251.2,
+          "iqr": 41.290000000000006,
+          "n_below_1_5_iqr": 0,
+          "n_above_1_5_iqr": 15,
+          "n_total_iqr_flagged": 15,
+          "pct_iqr_flagged": 2.64
+        },
+        "area_worst": {
+          "min": 185.2,
+          "q1": 515.3,
+          "median": 686.5,
+          "q3": 1084.0,
+          "max": 4254.0,
+          "iqr": 568.7,
+          "n_below_1_5_iqr": 0,
+          "n_above_1_5_iqr": 35,
+          "n_total_iqr_flagged": 35,
+          "pct_iqr_flagged": 6.15
+        },
+        "smoothness_worst": {
+          "min": 0.07117,
+          "q1": 0.1166,
+          "median": 0.1313,
+          "q3": 0.146,
+          "max": 0.2226,
+          "iqr": 0.029399999999999996,
+          "n_below_1_5_iqr": 1,
+          "n_above_1_5_iqr": 6,
+          "n_total_iqr_flagged": 7,
+          "pct_iqr_flagged": 1.23
+        },
+        "compactness_worst": {
+          "min": 0.02729,
+          "q1": 0.1472,
+          "median": 0.2119,
+          "q3": 0.3391,
+          "max": 1.058,
+          "iqr": 0.19190000000000002,
+          "n_below_1_5_iqr": 0,
+          "n_above_1_5_iqr": 16,
+          "n_total_iqr_flagged": 16,
+          "pct_iqr_flagged": 2.81
+        },
+        "concavity_worst": {
+          "min": 0.0,
+          "q1": 0.1145,
+          "median": 0.2267,
+          "q3": 0.3829,
+          "max": 1.252,
+          "iqr": 0.2684,
+          "n_below_1_5_iqr": 0,
+          "n_above_1_5_iqr": 12,
+          "n_total_iqr_flagged": 12,
+          "pct_iqr_flagged": 2.11
+        },
+        "concave_points_worst": {
+          "min": 0.0,
+          "q1": 0.06493,
+          "median": 0.09993,
+          "q3": 0.1614,
+          "max": 0.291,
+          "iqr": 0.09646999999999999,
+          "n_below_1_5_iqr": 0,
+          "n_above_1_5_iqr": 0,
+          "n_total_iqr_flagged": 0,
+          "pct_iqr_flagged": 0.0
+        },
+        "symmetry_worst": {
+          "min": 0.1565,
+          "q1": 0.2504,
+          "median": 0.2822,
+          "q3": 0.3179,
+          "max": 0.6638,
+          "iqr": 0.0675,
+          "n_below_1_5_iqr": 0,
+          "n_above_1_5_iqr": 23,
+          "n_total_iqr_flagged": 23,
+          "pct_iqr_flagged": 4.04
+        },
+        "fractal_dimension_worst": {
+          "min": 0.05504,
+          "q1": 0.07146,
+          "median": 0.08004,
+          "q3": 0.09208,
+          "max": 0.2075,
+          "iqr": 0.02062,
+          "n_below_1_5_iqr": 0,
+          "n_above_1_5_iqr": 24,
+          "n_total_iqr_flagged": 24,
+          "pct_iqr_flagged": 4.22
+        }
+      }
+    }
+  },
+  "uci_csv_cross_check": {
+    "checked": true,
+    "uci_csv_sha256": "3487B754FF02C93CDC8A18AFAFE223961D9CFBFDB932E57483E52581042767D7",
+    "uci_csv_column_order_differs": true,
+    "uci_csv_diagnosis_position": 32,
+    "wdbc_data_diagnosis_position": 2,
+    "row_count_match": true,
+    "ids_identical": true,
+    "targets_identical": true,
+    "predictors_identical": true
+  },
+  "high_correlation_pairs_ge_0_90_count": 21,
+  "top_10_correlation_pairs": [
+    {
+      "feature_1": "radius_mean",
+      "feature_2": "perimeter_mean",
+      "pearson_r": 0.9979
+    },
+    {
+      "feature_1": "radius_worst",
+      "feature_2": "perimeter_worst",
+      "pearson_r": 0.9937
+    },
+    {
+      "feature_1": "radius_mean",
+      "feature_2": "area_mean",
+      "pearson_r": 0.9874
+    },
+    {
+      "feature_1": "perimeter_mean",
+      "feature_2": "area_mean",
+      "pearson_r": 0.9865
+    },
+    {
+      "feature_1": "radius_worst",
+      "feature_2": "area_worst",
+      "pearson_r": 0.984
+    },
+    {
+      "feature_1": "perimeter_worst",
+      "feature_2": "area_worst",
+      "pearson_r": 0.9776
+    },
+    {
+      "feature_1": "radius_se",
+      "feature_2": "perimeter_se",
+      "pearson_r": 0.9728
+    },
+    {
+      "feature_1": "perimeter_mean",
+      "feature_2": "perimeter_worst",
+      "pearson_r": 0.9704
+    },
+    {
+      "feature_1": "radius_mean",
+      "feature_2": "radius_worst",
+      "pearson_r": 0.9695
+    },
+    {
+      "feature_1": "perimeter_mean",
+      "feature_2": "radius_worst",
+      "pearson_r": 0.9695
+    }
+  ]
+}

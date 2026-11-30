@@ -1,0 +1,9 @@
+model_key,display_name,family,requires_scaling,preprocessing_branch,fit_boundary,rationale
+logistic_regression,Logistic Regression,Linear / statistical,True,scaled_standard,Fit inside each training fold only,Regularized linear weights and L-BFGS convergence are sensitive to feature scale.
+knn,K-Nearest Neighbours,Distance-based,True,scaled_standard,Fit inside each training fold only,Euclidean/Minkowski neighbor distances are dominated by large-magnitude features without scaling.
+svm,Support Vector Machine,Kernel-based,True,scaled_standard,Fit inside each training fold only,RBF/linear kernel margins and C regularization depend directly on predictor variance.
+mlp,MLP Classifier,Neural network,True,scaled_standard,Fit inside each training fold only,Gradient-based neural-network optimization converges poorly on unscaled multi-order features.
+decision_tree,Decision Tree,Tree-based,False,unscaled_native,Stateless schema validation only (no learned scaling),Axis-aligned threshold splits are invariant to monotonic feature scaling.
+random_forest,Random Forest,Ensemble (bagging),False,unscaled_native,Stateless schema validation only (no learned scaling),Bagged decision trees split on raw feature order statistics without requiring scaling.
+extra_trees,Extra Trees,Ensemble (randomized trees),False,unscaled_native,Stateless schema validation only (no learned scaling),Randomized split thresholds operate cleanly on raw numeric feature scales.
+gradient_boosting,Gradient Boosting,Ensemble (boosting),False,unscaled_native,Stateless schema validation only (no learned scaling),Boosted regression-tree base learners are invariant to linear feature scaling.

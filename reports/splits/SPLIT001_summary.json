@@ -1,0 +1,104 @@
+{
+  "split_id": "SPLIT001",
+  "protocol_id": "EVAL_PROTO_V1",
+  "contract_version": "1.0.0",
+  "source_sha256": "D606AF411F3E5BE8A317A5A8B652B425AAF0FF38CA683D5327FFFF94C3695F4A",
+  "feature_contract_sha256": "4948443F4B407B38D05111BD7C475FFDB29D651B0E67CC1AA3852C98865F8A09",
+  "manifest_sha256": "DEE752B21F22A83F1F4C175A84568C7AD87F8BFFE0419EFD2D247BC117A44706",
+  "positive_class_label": "M",
+  "positive_class_int": 1,
+  "test_size": 0.2,
+  "split_random_state": 42,
+  "cv_n_splits": 5,
+  "cv_shuffle": true,
+  "cv_random_state": 42,
+  "default_threshold": 0.5,
+  "sklearn_version": "1.9.1",
+  "invariants": {
+    "train_test_index_disjoint": true,
+    "train_test_id_disjoint": true,
+    "full_row_coverage": true,
+    "cv_exact_partition_of_train": true,
+    "test_rows_excluded_from_cv": true
+  },
+  "counts": {
+    "full": {
+      "total": 569,
+      "B": 357,
+      "M": 212,
+      "B_pct": 62.74,
+      "M_pct": 37.26
+    },
+    "train": {
+      "total": 455,
+      "B": 285,
+      "M": 170,
+      "B_pct": 62.64,
+      "M_pct": 37.36
+    },
+    "test": {
+      "total": 114,
+      "B": 72,
+      "M": 42,
+      "B_pct": 63.16,
+      "M_pct": 36.84
+    }
+  },
+  "cv_folds": [
+    {
+      "fold": 1,
+      "train_n": 364,
+      "train_B": 228,
+      "train_M": 136,
+      "train_M_pct": 37.36,
+      "val_n": 91,
+      "val_B": 57,
+      "val_M": 34,
+      "val_M_pct": 37.36
+    },
+    {
+      "fold": 2,
+      "train_n": 364,
+      "train_B": 228,
+      "train_M": 136,
+      "train_M_pct": 37.36,
+      "val_n": 91,
+      "val_B": 57,
+      "val_M": 34,
+      "val_M_pct": 37.36
+    },
+    {
+      "fold": 3,
+      "train_n": 364,
+      "train_B": 228,
+      "train_M": 136,
+      "train_M_pct": 37.36,
+      "val_n": 91,
+      "val_B": 57,
+      "val_M": 34,
+      "val_M_pct": 37.36
+    },
+    {
+      "fold": 4,
+      "train_n": 364,
+      "train_B": 228,
+      "train_M": 136,
+      "train_M_pct": 37.36,
+      "val_n": 91,
+      "val_B": 57,
+      "val_M": 34,
+      "val_M_pct": 37.36
+    },
+    {
+      "fold": 5,
+      "train_n": 364,
+      "train_B": 228,
+      "train_M": 136,
+      "train_M_pct": 37.36,
+      "val_n": 91,
+      "val_B": 57,
+      "val_M": 34,
+      "val_M_pct": 37.36
+    }
+  ]
+}

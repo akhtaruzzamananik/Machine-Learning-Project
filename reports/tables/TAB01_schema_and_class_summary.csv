@@ -1,0 +1,16 @@
+Item,Value
+Dataset ID,DS001
+Source file,wdbc.data (UCI ID 17)
+Source SHA-256,D606AF411F3E5BE8A317A5A8B652B425AAF0FF38CA683D5327FFFF94C3695F4A
+Total records (rows),569
+Total columns,32
+Identifier columns (excluded from predictors),1
+Target columns,1
+Numeric predictor columns,30
+Benign (B) records,357 (62.74%)
+"Malignant (M, planned positive class) records",212 (37.26%)
+Missing / sentinel values,0
+Non-finite numeric values,0
+Duplicate IDs,0
+Exact duplicate rows,0
+Duplicate predictor vectors,0

@@ -1,0 +1,203 @@
+{
+  "environment": {
+    "python_version": "3.14.6",
+    "pandas_version": "3.1.1",
+    "numpy_version": "2.5.5",
+    "scikit_learn_version": "1.9.1"
+  },
+  "contract_version": "1.0.0",
+  "feature_contract_sha256": "4948443F4B407B38D05111BD7C475FFDB29D651B0E67CC1AA3852C98865F8A09",
+  "split_summary": {
+    "split_id": "SPLIT001",
+    "protocol_id": "EVAL_PROTO_V1",
+    "contract_version": "1.0.0",
+    "source_sha256": "D606AF411F3E5BE8A317A5A8B652B425AAF0FF38CA683D5327FFFF94C3695F4A",
+    "feature_contract_sha256": "4948443F4B407B38D05111BD7C475FFDB29D651B0E67CC1AA3852C98865F8A09",
+    "manifest_sha256": "DEE752B21F22A83F1F4C175A84568C7AD87F8BFFE0419EFD2D247BC117A44706",
+    "positive_class_label": "M",
+    "positive_class_int": 1,
+    "test_size": 0.2,
+    "split_random_state": 42,
+    "cv_n_splits": 5,
+    "cv_shuffle": true,
+    "cv_random_state": 42,
+    "default_threshold": 0.5,
+    "sklearn_version": "1.9.1",
+    "invariants": {
+      "train_test_index_disjoint": true,
+      "train_test_id_disjoint": true,
+      "full_row_coverage": true,
+      "cv_exact_partition_of_train": true,
+      "test_rows_excluded_from_cv": true
+    },
+    "counts": {
+      "full": {
+        "total": 569,
+        "B": 357,
+        "M": 212,
+        "B_pct": 62.74,
+        "M_pct": 37.26
+      },
+      "train": {
+        "total": 455,
+        "B": 285,
+        "M": 170,
+        "B_pct": 62.64,
+        "M_pct": 37.36
+      },
+      "test": {
+        "total": 114,
+        "B": 72,
+        "M": 42,
+        "B_pct": 63.16,
+        "M_pct": 36.84
+      }
+    },
+    "cv_folds": [
+      {
+        "fold": 1,
+        "train_n": 364,
+        "train_B": 228,
+        "train_M": 136,
+        "train_M_pct": 37.36,
+        "val_n": 91,
+        "val_B": 57,
+        "val_M": 34,
+        "val_M_pct": 37.36
+      },
+      {
+        "fold": 2,
+        "train_n": 364,
+        "train_B": 228,
+        "train_M": 136,
+        "train_M_pct": 37.36,
+        "val_n": 91,
+        "val_B": 57,
+        "val_M": 34,
+        "val_M_pct": 37.36
+      },
+      {
+        "fold": 3,
+        "train_n": 364,
+        "train_B": 228,
+        "train_M": 136,
+        "train_M_pct": 37.36,
+        "val_n": 91,
+        "val_B": 57,
+        "val_M": 34,
+        "val_M_pct": 37.36
+      },
+      {
+        "fold": 4,
+        "train_n": 364,
+        "train_B": 228,
+        "train_M": 136,
+        "train_M_pct": 37.36,
+        "val_n": 91,
+        "val_B": 57,
+        "val_M": 34,
+        "val_M_pct": 37.36
+      },
+      {
+        "fold": 5,
+        "train_n": 364,
+        "train_B": 228,
+        "train_M": 136,
+        "train_M_pct": 37.36,
+        "val_n": 91,
+        "val_B": 57,
+        "val_M": 34,
+        "val_M_pct": 37.36
+      }
+    ]
+  },
+  "leakage_invariants": {
+    "all_invariants_passed": true,
+    "proof_1_disjoint_and_id_excluded": true,
+    "proof_2_train_only_scaler_fit": {
+      "max_mean_diff_vs_X_train": 0.0,
+      "max_std_diff_vs_X_train": 0.0,
+      "max_mean_diff_vs_full_dataset": 9.986102
+    },
+    "proof_3_test_perturbation_invariance": {
+      "mean_delta": 0.0,
+      "scale_delta": 0.0
+    },
+    "proof_4_cv_fold_isolation": [
+      {
+        "fold": 1,
+        "inner_train_n": 364,
+        "val_n": 91,
+        "max_scaler_mean_diff_vs_inner_train": 0.0,
+        "max_scaler_mean_diff_vs_full_X_train": 17.769231,
+        "isolated": true
+      },
+      {
+        "fold": 2,
+        "inner_train_n": 364,
+        "val_n": 91,
+        "max_scaler_mean_diff_vs_inner_train": 0.0,
+        "max_scaler_mean_diff_vs_full_X_train": 0.912582,
+        "isolated": true
+      },
+      {
+        "fold": 3,
+        "inner_train_n": 364,
+        "val_n": 91,
+        "max_scaler_mean_diff_vs_inner_train": 0.0,
+        "max_scaler_mean_diff_vs_full_X_train": 5.659615,
+        "isolated": true
+      },
+      {
+        "fold": 4,
+        "inner_train_n": 364,
+        "val_n": 91,
+        "max_scaler_mean_diff_vs_inner_train": 0.0,
+        "max_scaler_mean_diff_vs_full_X_train": 14.062637,
+        "isolated": true
+      },
+      {
+        "fold": 5,
+        "inner_train_n": 364,
+        "val_n": 91,
+        "max_scaler_mean_diff_vs_inner_train": 0.0,
+        "max_scaler_mean_diff_vs_full_X_train": 3.806648,
+        "isolated": true
+      }
+    ],
+    "proof_5_unscaled_identity_and_feature_names_preserved": true,
+    "proof_6_contract_rejections": {
+      "reordered_rejected": true,
+      "missing_col_rejected": true,
+      "id_injection_rejected": true,
+      "nan_rejected": true,
+      "invalid_target_rejected": true
+    },
+    "proof_7_catalog_coverage": {
+      "n_models": 8,
+      "n_families": 8,
+      "families": [
+        "Distance-based",
+        "Ensemble (bagging)",
+        "Ensemble (boosting)",
+        "Ensemble (randomized trees)",
+        "Kernel-based",
+        "Linear / statistical",
+        "Neural network",
+        "Tree-based"
+      ],
+      "scaled_models": [
+        "logistic_regression",
+        "knn",
+        "svm",
+        "mlp"
+      ],
+      "unscaled_models": [
+        "decision_tree",
+        "random_forest",
+        "extra_trees",
+        "gradient_boosting"
+      ]
+    }
+  }
+}
