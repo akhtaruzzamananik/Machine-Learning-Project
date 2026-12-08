@@ -1,0 +1,12 @@
+model_id,stage,model,family,score_type,cv_roc_auc,cv_accuracy,cv_precision_M,cv_recall_M,cv_specificity,cv_f1_M,oof_tp_fn_tn_fp,warnings
+MOD-SVM-TUNE-01,Tuned (S05),Support Vector Machine,Kernel-based,decision_function (uncalibrated margin),0.9963 ± 0.0054,0.9802 ± 0.0092,0.9823 ± 0.0161,0.9647 ± 0.0246,0.9895 ± 0.0096,0.9732 ± 0.0126,164/6/282/3,0
+MOD-MLP-TUNE-01,Tuned (S05),MLP Classifier,Neural network,predict_proba (uncalibrated),0.9961 ± 0.0042,0.9758 ± 0.0092,0.9709 ± 0.0202,0.9647 ± 0.0246,0.9825 ± 0.0124,0.9675 ± 0.0123,164/6/280/5,0
+MOD-MLP-BASE-01,Baseline (S04),MLP Classifier,Neural network,predict_proba (uncalibrated),0.9956 ± 0.0053,0.9780 ± 0.0135,0.9761 ± 0.0134,0.9647 ± 0.0246,0.9860 ± 0.0078,0.9703 ± 0.0183,164/6/281/4,0
+MOD-LR-BASE-01,Baseline (S04),Logistic Regression,Linear / statistical,predict_proba (uncalibrated),0.9956 ± 0.0041,0.9736 ± 0.0060,0.9766 ± 0.0241,0.9529 ± 0.0161,0.9860 ± 0.0147,0.9643 ± 0.0078,162/8/281/4,0
+MOD-SVM-BASE-01,Baseline (S04),Support Vector Machine,Kernel-based,decision_function (uncalibrated margin),0.9944 ± 0.0086,0.9714 ± 0.0167,0.9708 ± 0.0294,0.9529 ± 0.0335,0.9825 ± 0.0175,0.9614 ± 0.0225,162/8/280/5,0
+MOD-RF-TUNE-01,Tuned (S05),Random Forest,Ensemble (bagging),predict_proba (uncalibrated),0.9921 ± 0.0095,0.9604 ± 0.0214,0.9477 ± 0.0219,0.9471 ± 0.0603,0.9684 ± 0.0147,0.9464 ± 0.0304,161/9/276/9,0
+MOD-GB-BASE-01,Baseline (S04),Gradient Boosting,Ensemble (boosting),predict_proba (uncalibrated),0.9906 ± 0.0104,0.9429 ± 0.0143,0.9304 ± 0.0280,0.9176 ± 0.0603,0.9579 ± 0.0200,0.9224 ± 0.0223,156/14/273/12,0
+MOD-ET-BASE-01,Baseline (S04),Extra Trees,Ensemble (randomized trees),predict_proba (uncalibrated),0.9896 ± 0.0141,0.9648 ± 0.0181,0.9820 ± 0.0270,0.9235 ± 0.0446,0.9895 ± 0.0157,0.9512 ± 0.0253,157/13/282/3,0
+MOD-RF-BASE-01,Baseline (S04),Random Forest,Ensemble (bagging),predict_proba (uncalibrated),0.9892 ± 0.0151,0.9582 ± 0.0225,0.9576 ± 0.0161,0.9294 ± 0.0573,0.9754 ± 0.0096,0.9426 ± 0.0324,158/12/278/7,0
+MOD-KNN-BASE-01,Baseline (S04),K-Nearest Neighbours,Distance-based,predict_proba (uncalibrated),0.9774 ± 0.0200,0.9604 ± 0.0200,0.9871 ± 0.0177,0.9059 ± 0.0436,0.9930 ± 0.0096,0.9444 ± 0.0286,154/16/283/2,0
+MOD-DT-BASE-01,Baseline (S04),Decision Tree,Tree-based,predict_proba (uncalibrated),0.9031 ± 0.0424,0.9143 ± 0.0305,0.9094 ± 0.0394,0.8588 ± 0.0962,0.9474 ± 0.0277,0.8802 ± 0.0501,146/24/270/15,0

@@ -1,0 +1,130 @@
+{
+  "freeze_id": "FREEZE001",
+  "protocol_id": "EVAL_PROTO_V1",
+  "split_id": "SPLIT001",
+  "held_out_test_opened": false,
+  "model_id": "MOD-SVM-TUNE-01",
+  "display_name": "Support Vector Machine",
+  "family": "Kernel-based",
+  "preprocessing_branch": "scaled_standard",
+  "estimator_class": "SVC",
+  "estimator_params": {
+    "random_state": 42,
+    "C": 5.0,
+    "class_weight": "balanced",
+    "gamma": 0.01,
+    "kernel": "rbf"
+  },
+  "config_sha256": "2B92D165C65E76BFD45116B13DAECD72DB3E00C25E7EDFC318FDF24D3587BB79",
+  "source_sha256": "D606AF411F3E5BE8A317A5A8B652B425AAF0FF38CA683D5327FFFF94C3695F4A",
+  "split_manifest_sha256": "DEE752B21F22A83F1F4C175A84568C7AD87F8BFFE0419EFD2D247BC117A44706",
+  "feature_contract_version": "1.0.0",
+  "feature_contract_sha256": "4948443F4B407B38D05111BD7C475FFDB29D651B0E67CC1AA3852C98865F8A09",
+  "predictor_columns": [
+    "radius_mean",
+    "texture_mean",
+    "perimeter_mean",
+    "area_mean",
+    "smoothness_mean",
+    "compactness_mean",
+    "concavity_mean",
+    "concave_points_mean",
+    "symmetry_mean",
+    "fractal_dimension_mean",
+    "radius_se",
+    "texture_se",
+    "perimeter_se",
+    "area_se",
+    "smoothness_se",
+    "compactness_se",
+    "concavity_se",
+    "concave_points_se",
+    "symmetry_se",
+    "fractal_dimension_se",
+    "radius_worst",
+    "texture_worst",
+    "perimeter_worst",
+    "area_worst",
+    "smoothness_worst",
+    "compactness_worst",
+    "concavity_worst",
+    "concave_points_worst",
+    "symmetry_worst",
+    "fractal_dimension_worst"
+  ],
+  "target_mapping": {
+    "B": 0,
+    "M": 1
+  },
+  "class_display_names": {
+    "0": "Benign (B)",
+    "1": "Malignant (M)"
+  },
+  "positive_class_label": "M",
+  "positive_class_int": 1,
+  "classes_order": [
+    0,
+    1
+  ],
+  "score_type": "decision_function (uncalibrated margin)",
+  "operating_threshold": 0.0,
+  "artifact_filename": "breastwise_selected_pipeline.joblib",
+  "artifact_sha256": "230A42D47A0F5BBAE0224B9A2B0E4251D3B2BF9A9C2FA490DC4344D2A4CFB4AC",
+  "artifact_size_bytes": 18127,
+  "environment": {
+    "python_version": "3.14.6",
+    "scikit_learn_version": "1.9.1",
+    "joblib_version": "1.6.0",
+    "pandas_version": "3.1.1",
+    "numpy_version": "2.5.5"
+  },
+  "selection_rationale": {
+    "selection_rule": "Training-only 5-fold CV selection: within 0.002 of peak CV ROC-AUC, prioritize highest Malignant Recall / Sensitivity, then Malignant F1, native predict_proba interface, zero warnings, and lowest ROC-AUC SD.",
+    "held_out_test_used": false,
+    "peak_cv_roc_auc": 0.996285,
+    "tie_band_threshold": 0.994285,
+    "shortlist_model_ids": [
+      "MOD-LR-BASE-01",
+      "MOD-SVM-BASE-01",
+      "MOD-MLP-BASE-01",
+      "MOD-SVM-TUNE-01",
+      "MOD-MLP-TUNE-01"
+    ],
+    "selected_model_id": "MOD-SVM-TUNE-01",
+    "selected_display_name": "Support Vector Machine",
+    "selected_family": "Kernel-based",
+    "selected_cv_metrics": {
+      "accuracy_mean": 0.98022,
+      "accuracy_sd": 0.009194,
+      "malignant_precision_mean": 0.982343,
+      "malignant_precision_sd": 0.01613,
+      "malignant_recall_sensitivity_mean": 0.964706,
+      "malignant_recall_sensitivity_sd": 0.024608,
+      "specificity_mean": 0.989474,
+      "specificity_sd": 0.009609,
+      "malignant_f1_mean": 0.973218,
+      "malignant_f1_sd": 0.012597,
+      "roc_auc_mean": 0.996285,
+      "roc_auc_sd": 0.005367
+    },
+    "selected_oof_confusion": {
+      "tp": 164,
+      "fn": 6,
+      "tn": 282,
+      "fp": 3
+    }
+  },
+  "reload_parity_check": {
+    "parity_passed": true,
+    "n_probe_rows": 10,
+    "artifact_sha256_verified": "230A42D47A0F5BBAE0224B9A2B0E4251D3B2BF9A9C2FA490DC4344D2A4CFB4AC",
+    "classes_order": [
+      0,
+      1
+    ],
+    "score_type": "decision_function (uncalibrated margin)",
+    "threshold": 0.0,
+    "preds_identical": true,
+    "max_score_abs_diff": 0.0
+  }
+}

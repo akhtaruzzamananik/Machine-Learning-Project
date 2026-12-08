@@ -1,0 +1,8 @@
+# Minimal runtime dependencies for running the BreastWise AI Streamlit app (app/app.py)
+# Keep scikit-learn aligned with models/frozen/freeze_manifest.json (1.9.1) for clean joblib deserialization.
+streamlit==1.68.0
+scikit-learn==1.9.1
+joblib==1.6.0
+pandas==3.1.1
+numpy==2.5.5
+matplotlib==3.11.2

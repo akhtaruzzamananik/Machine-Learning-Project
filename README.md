@@ -16,8 +16,10 @@ The prediction target is the benign/malignant label for a dataset record. This p
 - **S01 (17 Nov — Scope & governance):** The single canonical scope document is `docs/scope.md` (marked Done in the team tracker screenshot received 2026-11-18; instructor scope approval is user-reported). Role ownership (`docs/responsibility_matrix.csv`, `D02`) and instructor rubric/AI-rule clarifications (`docs/course_requirements.md`, `D03`) remain `OPEN`, so Gate `G01` is `OPEN`.
 - **S02 (21 Nov — Dataset & initial EDA):** Official UCI WDBC (`DS001`, DOI `10.24432/C5DW2B`, `CC BY 4.0`) verified by SHA-256 checksums, audited via `src/data/load_wdbc.py`, documented in `docs/dataset_card.md`, `docs/data_quality_audit.md`, and `docs/eda_observations.md`, and published as a Kaggle EDA notebook (`notebooks/01_eda.ipynb`, marked `Done` and `LINKED` in the team tracker). Gate `G02` awaits formal M1/M4 review sign-off.
 - **S03 (25 Nov — Target contract, split & leakage-safe preprocessing):** Canonical 30-feature contract (`docs/feature_contract.md`), locked 80/20 stratified holdout (`455` train / `114` held-out test, seed `42`) + training-only 5-fold Stratified CV (`docs/evaluation_protocol_v1.md`, `SPLIT001`), model-specific leakage-safe Scikit-learn `Pipeline` factory (`src/preprocessing/pipelines.py`), and published Kaggle preprocessing notebook (`notebooks/02_preprocessing.ipynb`, marked `Done` and `LINKED` in the team tracker). Gate `G03` awaits formal M4 audit sign-off.
-- **S04 (30 Nov — Eight baseline models across 6 families):** Hand-verified metric contract (`src/evaluation/metrics.py`), explicit baseline configurations for all 8 required classifiers (`LR`, `KNN`, `SVM`, `Decision Tree`, `Random Forest`, `Extra Trees`, `Gradient Boosting`, `MLP Classifier`) evaluated under identical training-only 5-fold CV (`reports/experiments/s04_baseline_runs.json`, `docs/baseline_comparison_s04.md`, `reports/figures/FIG07`–`FIG09`, `14/14` unit tests passing, `0` warnings, held-out test unopened), and Kaggle-ready baseline notebook (`notebooks/03_baselines.ipynb`). Gate `G04` awaits Kaggle public URL upload and team review.
-- **Tuning, explainability & application:** Hyperparameter tuning (`S05`), explainability, final held-out test (`STEP-042`), and educational application (`S06`) are not yet complete. Record actual progress and evidence as each step is completed.
+- **S04 (30 Nov — Eight baseline models across 6 families):** Hand-verified metric contract (`src/evaluation/metrics.py`), explicit baseline configurations for all 8 required classifiers evaluated under identical training-only 5-fold CV (`reports/experiments/s04_baseline_runs.json`, `docs/baseline_comparison_s04.md`, `reports/figures/FIG07`–`FIG09`, `0` warnings, held-out test unopened), and Kaggle baseline notebook (`notebooks/03_baselines.ipynb`, executed on Kaggle). Gate `G04` awaits public tracker link record and team review.
+- **S05 (04 Dec — Hyperparameter tuning, explainability & pre-test freeze):** Preregistered 5-fold CV tuning across 3 distinct families (`SVM` 50 trials, `Random Forest` 72 trials, `MLP Classifier` 48 trials = 170 trials, `0` warnings), global + local XAI (`SHAP 0.54.1` PermutationExplainer + Permutation Importance on training reference only, `reports/explainability/XAI001_report.json`), deterministic pre-test selection & serialization of `MOD-SVM-TUNE-01` (`models/frozen/breastwise_selected_pipeline.joblib`, CV ROC-AUC `0.9963`, Recall `0.9647`, Specificity `0.9895`, `0.0` reload parity), `17/17` passing unit tests, and Kaggle-ready notebook (`notebooks/04_tuning_and_explainability.ipynb`). Gates `G05`/`G06` await Kaggle public URL upload and team review before opening held-out test (`STEP-042`).
+- **S06 (08 Dec — Working educational application):** Five-view Streamlit prototype (`app/app.py`: **Home**, **Predict**, **Result**, **Performance**, **Dataset / About**) backed by the hash-verified frozen pipeline wrapper (`src/inference/predictor.py`, fail-closed on missing or SHA-256-mismatched artifacts, never training on startup), strict 30-feature & in-memory CSV validation, synthetic `TAB03` aggregate-median demo presets, prominent approved non-clinical disclaimer, Training-Only 5-Fold CV performance view (*Held-Out Test Pending*), `14/14` passing app readiness matrix cases (`reports/app_tests/app_test_matrix.csv`, `0.0` direct-vs-UI parity), and `29/29` passing repo unit tests (`tests/test_app_and_inference.py`). Gate `G07` awaits peer review and clean second-environment / demo check.
+- **Final evaluation & course package (`S07`, due 10 Dec):** Single final held-out test run (`n_test = 114`, currently locked and unopened), course report, presentation, and final release remain pending.
 
 ## Planned course work
 
@@ -56,6 +58,23 @@ docs/                 # decisions, dataset card, protocols, contributions, AI-us
 ```
 
 The project structure and environment may change after the team confirms the setup in STEP-004. Do not assume a training command or app command exists until it is documented here and verified from a clean environment.
+
+## Verified local run & test commands
+
+Run from the repository root using the project virtual environment (`.venv`):
+
+```powershell
+# Launch the five-view Streamlit educational prototype locally
+.\.venv\Scripts\streamlit.exe run app\app.py
+
+# Run the S06 app parity, validation, fail-closed, and UI readiness matrix
+.\.venv\Scripts\python.exe app\tests\run_app_test_matrix.py
+
+# Run the full automated repository test suite (S02-S06)
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+See [docs/app_spec.md](./docs/app_spec.md) for the application contract, input validation policy, synthetic demo presets, and runtime dependency alignment (`app/requirements_streamlit.txt`).
 
 ## Team and responsible use
 

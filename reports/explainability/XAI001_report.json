@@ -1,0 +1,344 @@
+{
+  "xai_id": "XAI001",
+  "model_id": "MOD-SVM-TUNE-01",
+  "artifact_sha256": "230A42D47A0F5BBAE0224B9A2B0E4251D3B2BF9A9C2FA490DC4344D2A4CFB4AC",
+  "shap_version": "0.54.1",
+  "explainer_method": "shap.PermutationExplainer + sklearn.inspection.permutation_importance",
+  "background_partition": "training_only_random_sample",
+  "n_background": 50,
+  "n_global_eval": 120,
+  "n_perm_repeats": 20,
+  "feature_names_aligned": true,
+  "shap_base_value": -0.62325,
+  "top_10_global_shap": [
+    {
+      "feature": "texture_worst",
+      "perm_importance_mean": 0.004943240454076519,
+      "perm_importance_std": 0.0014834787095316848,
+      "mean_abs_shap": 0.3137665075561549,
+      "mean_signed_shap": -0.04879563570680938
+    },
+    {
+      "feature": "concave_points_mean",
+      "perm_importance_mean": 0.0010485036119712576,
+      "perm_importance_std": 0.0005940401216203767,
+      "mean_abs_shap": 0.19349355528793863,
+      "mean_signed_shap": 0.03596211224755459
+    },
+    {
+      "feature": "symmetry_worst",
+      "perm_importance_mean": 0.0011940144478845894,
+      "perm_importance_std": 0.0006712001632006705,
+      "mean_abs_shap": 0.19224768470520592,
+      "mean_signed_shap": -0.013277718287975323
+    },
+    {
+      "feature": "radius_worst",
+      "perm_importance_mean": 0.0009050567595460634,
+      "perm_importance_std": 0.0006633154530972273,
+      "mean_abs_shap": 0.19144610101941606,
+      "mean_signed_shap": 0.01643621548707474
+    },
+    {
+      "feature": "concavity_worst",
+      "perm_importance_mean": 0.0006367389060889184,
+      "perm_importance_std": 0.0006870081508909488,
+      "mean_abs_shap": 0.19001375278418225,
+      "mean_signed_shap": 0.014651397547988117
+    },
+    {
+      "feature": "perimeter_worst",
+      "perm_importance_mean": 0.0007017543859650699,
+      "perm_importance_std": 0.0005552844451335012,
+      "mean_abs_shap": 0.17517556826495267,
+      "mean_signed_shap": 0.01570152801047058
+    },
+    {
+      "feature": "concavity_mean",
+      "perm_importance_mean": 0.000539731682146699,
+      "perm_importance_std": 0.0005551031694125154,
+      "mean_abs_shap": 0.1621301250868904,
+      "mean_signed_shap": 0.02202038310286555
+    },
+    {
+      "feature": "area_worst",
+      "perm_importance_mean": 0.0009122807017545364,
+      "perm_importance_std": 0.0006098922780415514,
+      "mean_abs_shap": 0.16090905157222846,
+      "mean_signed_shap": 0.020448438746224054
+    },
+    {
+      "feature": "texture_mean",
+      "perm_importance_mean": 0.0005252837977297753,
+      "perm_importance_std": 0.0005926715198835211,
+      "mean_abs_shap": 0.15137534494091492,
+      "mean_signed_shap": -0.021805074821938008
+    },
+    {
+      "feature": "smoothness_worst",
+      "perm_importance_mean": 0.000922600619195213,
+      "perm_importance_std": 0.0007130487940149315,
+      "mean_abs_shap": 0.14864759981607226,
+      "mean_signed_shap": 0.0047105835359941535
+    }
+  ],
+  "local_cases": [
+    {
+      "case_role": "canonical_benign",
+      "case_label": "Canonical Benign (B) Training Case",
+      "train_pos": 154,
+      "true_label": "B",
+      "oof_pred_label": "B",
+      "oof_score": -2.001092,
+      "fitted_full_train_score": -2.15113,
+      "shap_base_value": -0.62325,
+      "additivity_abs_error": 1.3322676295501878e-15,
+      "selection_rule": "Correctly predicted Benign training record closest to median Benign OOF score",
+      "top_10_contributors": [
+        {
+          "feature": "texture_se",
+          "feature_value": 4.885,
+          "shap_value": 0.48750526497591273,
+          "abs_shap": 0.48750526497591273,
+          "direction_toward": "Malignant (M)"
+        },
+        {
+          "feature": "smoothness_worst",
+          "feature_value": 0.07117,
+          "shap_value": -0.2904682823443324,
+          "abs_shap": 0.2904682823443324,
+          "direction_toward": "Benign (B)"
+        },
+        {
+          "feature": "symmetry_worst",
+          "feature_value": 0.1909,
+          "shap_value": -0.267781874705516,
+          "abs_shap": 0.267781874705516,
+          "direction_toward": "Benign (B)"
+        },
+        {
+          "feature": "texture_worst",
+          "feature_value": 20.83,
+          "shap_value": -0.2143931476663105,
+          "abs_shap": 0.2143931476663105,
+          "direction_toward": "Benign (B)"
+        },
+        {
+          "feature": "radius_worst",
+          "feature_value": 9.968,
+          "shap_value": -0.206479439460873,
+          "abs_shap": 0.206479439460873,
+          "direction_toward": "Benign (B)"
+        },
+        {
+          "feature": "perimeter_worst",
+          "feature_value": 62.25,
+          "shap_value": -0.1872483961001914,
+          "abs_shap": 0.1872483961001914,
+          "direction_toward": "Benign (B)"
+        },
+        {
+          "feature": "concavity_worst",
+          "feature_value": 0.0,
+          "shap_value": -0.18529736393451815,
+          "abs_shap": 0.18529736393451815,
+          "direction_toward": "Benign (B)"
+        },
+        {
+          "feature": "concave_points_mean",
+          "feature_value": 0.0,
+          "shap_value": -0.16822987998266864,
+          "abs_shap": 0.16822987998266864,
+          "direction_toward": "Benign (B)"
+        },
+        {
+          "feature": "compactness_se",
+          "feature_value": 0.006736,
+          "shap_value": 0.15744703296488505,
+          "abs_shap": 0.15744703296488505,
+          "direction_toward": "Malignant (M)"
+        },
+        {
+          "feature": "area_worst",
+          "feature_value": 303.8,
+          "shap_value": -0.1508771959176194,
+          "abs_shap": 0.1508771959176194,
+          "direction_toward": "Benign (B)"
+        }
+      ]
+    },
+    {
+      "case_role": "canonical_malignant",
+      "case_label": "Canonical Malignant (M) Training Case",
+      "train_pos": 125,
+      "true_label": "M",
+      "oof_pred_label": "M",
+      "oof_score": 2.373501,
+      "fitted_full_train_score": 2.577763,
+      "shap_base_value": -0.62325,
+      "additivity_abs_error": 1.7763568394002505e-15,
+      "selection_rule": "Correctly predicted Malignant training record closest to median Malignant OOF score",
+      "top_10_contributors": [
+        {
+          "feature": "concave_points_mean",
+          "feature_value": 0.1054,
+          "shap_value": 0.47077252114622103,
+          "abs_shap": 0.47077252114622103,
+          "direction_toward": "Malignant (M)"
+        },
+        {
+          "feature": "radius_se",
+          "feature_value": 0.8113,
+          "shap_value": 0.3864973726157655,
+          "abs_shap": 0.3864973726157655,
+          "direction_toward": "Malignant (M)"
+        },
+        {
+          "feature": "concavity_mean",
+          "feature_value": 0.1855,
+          "shap_value": 0.3494125838885817,
+          "abs_shap": 0.3494125838885817,
+          "direction_toward": "Malignant (M)"
+        },
+        {
+          "feature": "perimeter_se",
+          "feature_value": 5.54,
+          "shap_value": 0.30941103849037055,
+          "abs_shap": 0.30941103849037055,
+          "direction_toward": "Malignant (M)"
+        },
+        {
+          "feature": "radius_worst",
+          "feature_value": 20.47,
+          "shap_value": 0.2921936483728738,
+          "abs_shap": 0.2921936483728738,
+          "direction_toward": "Malignant (M)"
+        },
+        {
+          "feature": "compactness_se",
+          "feature_value": 0.04954,
+          "shap_value": -0.2837961392045584,
+          "abs_shap": 0.2837961392045584,
+          "direction_toward": "Benign (B)"
+        },
+        {
+          "feature": "area_se",
+          "feature_value": 93.91,
+          "shap_value": 0.27448740717705217,
+          "abs_shap": 0.27448740717705217,
+          "direction_toward": "Malignant (M)"
+        },
+        {
+          "feature": "area_worst",
+          "feature_value": 1302.0,
+          "shap_value": 0.2578471900219949,
+          "abs_shap": 0.2578471900219949,
+          "direction_toward": "Malignant (M)"
+        },
+        {
+          "feature": "perimeter_worst",
+          "feature_value": 132.9,
+          "shap_value": 0.24758736533311074,
+          "abs_shap": 0.24758736533311074,
+          "direction_toward": "Malignant (M)"
+        },
+        {
+          "feature": "perimeter_mean",
+          "feature_value": 117.4,
+          "shap_value": 0.20772146578304618,
+          "abs_shap": 0.20772146578304618,
+          "direction_toward": "Malignant (M)"
+        }
+      ]
+    },
+    {
+      "case_role": "borderline_error",
+      "case_label": "Training OOF Error Case (False Positive (B predicted M))",
+      "train_pos": 122,
+      "true_label": "B",
+      "oof_pred_label": "M",
+      "oof_score": 0.029145,
+      "fitted_full_train_score": -1.000289,
+      "shap_base_value": -0.62325,
+      "additivity_abs_error": 4.440892098500626e-16,
+      "selection_rule": "Misclassified training OOF record closest to operating threshold",
+      "top_10_contributors": [
+        {
+          "feature": "concavity_mean",
+          "feature_value": 0.4108,
+          "shap_value": 0.2568777257752517,
+          "abs_shap": 0.2568777257752517,
+          "direction_toward": "Malignant (M)"
+        },
+        {
+          "feature": "compactness_se",
+          "feature_value": 0.09586,
+          "shap_value": -0.24530115530220065,
+          "abs_shap": 0.24530115530220065,
+          "direction_toward": "Benign (B)"
+        },
+        {
+          "feature": "fractal_dimension_se",
+          "feature_value": 0.02984,
+          "shap_value": -0.2333379295852631,
+          "abs_shap": 0.2333379295852631,
+          "direction_toward": "Benign (B)"
+        },
+        {
+          "feature": "concave_points_se",
+          "feature_value": 0.05279,
+          "shap_value": 0.19717117099863535,
+          "abs_shap": 0.19717117099863535,
+          "direction_toward": "Malignant (M)"
+        },
+        {
+          "feature": "texture_worst",
+          "feature_value": 19.49,
+          "shap_value": -0.1718634436172033,
+          "abs_shap": 0.1718634436172033,
+          "direction_toward": "Benign (B)"
+        },
+        {
+          "feature": "fractal_dimension_mean",
+          "feature_value": 0.09296,
+          "shap_value": -0.16447567815648623,
+          "abs_shap": 0.16447567815648623,
+          "direction_toward": "Benign (B)"
+        },
+        {
+          "feature": "concavity_worst",
+          "feature_value": 0.8216,
+          "shap_value": 0.16265537295609786,
+          "abs_shap": 0.16265537295609786,
+          "direction_toward": "Malignant (M)"
+        },
+        {
+          "feature": "concavity_se",
+          "feature_value": 0.396,
+          "shap_value": 0.13088397643502026,
+          "abs_shap": 0.13088397643502026,
+          "direction_toward": "Malignant (M)"
+        },
+        {
+          "feature": "radius_se",
+          "feature_value": 0.8245,
+          "shap_value": 0.12349643616545651,
+          "abs_shap": 0.12349643616545651,
+          "direction_toward": "Malignant (M)"
+        },
+        {
+          "feature": "perimeter_worst",
+          "feature_value": 71.04,
+          "shap_value": -0.09237525885283426,
+          "abs_shap": 0.09237525885283426,
+          "direction_toward": "Benign (B)"
+        }
+      ]
+    }
+  ],
+  "caveats": [
+    "Feature attributions describe how this fitted model behaves on WDBC training records and do not establish biological or clinical causation.",
+    "Geometric predictors (radius, perimeter, area) and contour predictors (concavity, concave_points) are strongly correlated; Shapley credit is distributed across correlated features.",
+    "Local cases were selected from training out-of-fold predictions; held-out test records were never inspected."
+  ]
+}

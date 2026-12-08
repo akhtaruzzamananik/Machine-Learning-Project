@@ -1,6 +1,6 @@
 # Repository Map — BreastWise AI
 
-**Last updated:** 2026-11-21 (Asia/Dhaka)  
+**Last updated:** 2026-12-08 (Asia/Dhaka)  
 **Policy reference:** `BREASTWISE_RESEARCH_OPERATING_SYSTEM.md` Section 2 & Appendix B
 
 | Canonical OS Artifact | Actual Workspace Path | Git Tracking Status |
@@ -34,5 +34,13 @@
 | Eight baseline model registry & runner (STEP-018–026) | `src/models/` (`baselines.py`, `run_s04_baselines.py`, `build_baselines_notebook.py`); `models/registry/model_registry.csv` | Tracked |
 | Baseline comparison record & Kaggle notebook | `docs/baseline_comparison_s04.md`; `notebooks/03_baselines.ipynb` | Tracked |
 | S04 experiment logs, tables & figures | `reports/experiments/s04_baseline_runs.json`; `reports/tables/TAB07`–`TAB08`; `reports/figures/FIG07`–`FIG09` | Tracked |
-| Automated unit & leakage tests | `tests/test_wdbc_intake.py`, `tests/test_preprocessing.py`, `tests/test_metrics_and_baselines.py` | Tracked |
-| Environment lock / dependencies | `requirements.txt` | Tracked |
+| S05 tuning, XAI & pre-test freeze modules | `src/models/` (`tuning.py`, `freeze.py`, `run_s05_tuning_and_xai.py`, `build_s05_notebook.py`); `src/explainability/xai.py` | Tracked |
+| Frozen selected pipeline & manifest (`G06`) | `models/frozen/breastwise_selected_pipeline.joblib`, `models/frozen/freeze_manifest.json` | Tracked |
+| S05 report, trials, XAI JSON & Kaggle notebook | `docs/tuning_and_xai_s05.md`; `notebooks/04_tuning_and_explainability.ipynb`; `reports/experiments/s05_*`; `reports/explainability/XAI001_report.json` | Tracked |
+| S05 tables & figures | `reports/tables/TAB09`–`TAB11`; `reports/figures/FIG10`–`FIG12` | Tracked |
+| S06 app specification & readiness docs | `docs/app_spec.md` | Tracked |
+| Hash-verified inference & validation wrapper | `src/inference/` (`__init__.py`, `predictor.py`) | Tracked |
+| Five-view Streamlit educational prototype | `app/app.py`, `app/assets/disclaimer.txt`, `app/requirements_streamlit.txt` | Tracked |
+| S06 app readiness matrix & JSON report | `app/tests/run_app_test_matrix.py`; `reports/app_tests/app_test_matrix.csv`, `reports/app_tests/s06_app_readiness_report.json` | Tracked |
+| Automated unit, leakage & app tests | `tests/test_wdbc_intake.py`, `tests/test_preprocessing.py`, `tests/test_metrics_and_baselines.py`, `tests/test_s05_tuning_xai_freeze.py`, `tests/test_app_and_inference.py` | Tracked |
+| Environment lock / dependencies | `requirements.txt`, `app/requirements_streamlit.txt` | Tracked |

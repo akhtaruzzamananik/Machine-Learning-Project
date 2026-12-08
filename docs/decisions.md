@@ -77,3 +77,36 @@ Record actual evidence and approvals. An open row is not a decision and does not
 - **Next action:** Publish `notebooks/03_baselines.ipynb` publicly on Kaggle, update course tracker (`Mon, 30 Nov`), and confirm S05 tuning spaces with M4/team.
 - **Due:** Official S04 milestone date 30 Nov 2026.
 - **Blocks:** Marking G04 PASS until Kaggle evidence URL check and M3/M4/M5 peer review are recorded.
+
+## D08 — Explainability method, training-only background, local case rule, and caveats
+- **Question:** Which explainability methods, background partition, local case-selection policy, and interpretation caveats apply to the frozen pipeline?
+- **Status:** IMPLEMENTED (`XAI001`) — awaiting M4/M5 peer review sign-off.
+- **Owner:** M5 (Nafis Sadiq) / M2 & M4 review; executed 2026-12-04.
+- **Evidence checked:** `reports/explainability/XAI001_report.json`, `reports/tables/TAB11_global_xai_importance.csv`, `reports/figures/FIG11_global_xai_importance.png`, `reports/figures/FIG12_local_shap_cases.png`.
+- **Decision:** Compute global and local explanations strictly on training data (`X_train`, `n=455`) using `shap.PermutationExplainer` (`50` training background rows, `120` stratified training evaluation rows, `max_evals=500`, `seed=42`) paired with `sklearn.inspection.permutation_importance` (`20` repeats, `scoring='roc_auc'`). Select 3 local cases deterministically from training OOF predictions (canonical Benign median, canonical Malignant median, and threshold-nearest OOF error), omit raw WDBC IDs publicly, verify exact 30-feature contract alignment, and disclose multicollinearity sharing + non-causal caveats.
+- **Current artifacts:** `src/explainability/xai.py`, `docs/tuning_and_xai_s05.md`, `reports/explainability/XAI001_report.json`.
+- **Next action:** M4 and M5 verify mapping and caveats before closing G05 PASS.
+- **Due:** Official S05 milestone date 04 Dec 2026.
+- **Blocks:** Closing G05 PASS until peer review is recorded.
+
+## D09 — Probability calibration, operating threshold, and pre-test candidate freeze
+- **Question:** Which candidate model is frozen before final test access, what score interface and operating threshold apply, and is probability calibration claimed?
+- **Status:** FROZEN (`FREEZE001`, `MOD-SVM-TUNE-01`) — awaiting five-member sign-off and M4 review before final held-out test (`STEP-042`).
+- **Owner:** M4 (Rayan Ahmed) / all five members approve.
+- **Evidence checked:** `reports/experiments/s05_tuning_ledger.json`, `reports/tables/TAB09_tuning_before_after_comparison.csv`, `reports/tables/TAB10_all_candidates_cv_ranking.csv`, `models/frozen/freeze_manifest.json`.
+- **Decision:** Freeze **`MOD-SVM-TUNE-01`** (RBF SVM `C=5.0, gamma=0.01, class_weight='balanced'` inside `StandardScaler` Pipeline) on training-only CV evidence (`ROC-AUC = 0.9963`, `Recall = 0.9647`, `Specificity = 0.9895`, `F1 = 0.9732`, `6 FN / 3 FP`, `0` warnings). Use native `decision_function` margin at threshold `0.0` (avoiding deprecated silent `SVC(probability=True)` Platt scaling). Probability calibration was **not** performed; outputs are documented as uncalibrated decision margins (`not clinical risk probabilities`). Held-out `X_test` (`n=114`) remains unopened.
+- **Current artifacts:** `models/frozen/breastwise_selected_pipeline.joblib` (SHA-256 `230A42D47A0F5BBAE0224B9A2B0E4251D3B2BF9A9C2FA490DC4344D2A4CFB4AC`), `models/frozen/freeze_manifest.json`, `src/models/freeze.py`.
+- **Next action:** Complete Kaggle S05 publication, tracker submission (`Fri, 04 Dec`), and five-member G05/G06 sign-off before S06 app & S07 final test.
+- **Due:** Official S05 milestone date 04 Dec 2026.
+- **Blocks:** Opening held-out test (`STEP-042`) until team/M4 freeze sign-off is recorded.
+
+## D13 — Application framework, deployment mode, and pre-test performance-view policy
+- **Question:** Which application framework, inference/validation architecture, local vs hosted demo strategy, and pre-test metric display policy apply to the Stage S06 working application?
+- **Status:** IMPLEMENTED & VERIFIED LOCALLY (`APP_READINESS_S06`) — awaiting M1/M4/M5 human review, clean second-environment launch check, and optional hosted URL verification.
+- **Owner:** M5 (Nafis Sadiq) / M2 (Akhtaruzzaman Anik) implementation on 2026-12-08; M1 & M4 review.
+- **Evidence checked:** `docs/app_spec.md`, `src/inference/predictor.py`, `app/app.py`, `tests/test_app_and_inference.py`, `reports/app_tests/app_test_matrix.csv` (`14/14` PASS), `reports/app_tests/s06_app_readiness_report.json`.
+- **Decision:** Build the five-view educational prototype (`Home`, `Predict`, `Result`, `Performance`, `Dataset / About`) in **Streamlit (`1.68.0`)** loading the exact serialized frozen `MOD-SVM-TUNE-01` pipeline (`models/frozen/breastwise_selected_pipeline.joblib`) with startup SHA-256 verification and fail-closed error handling (never training on startup). Enforce strict 30-feature validation and in-memory CSV parsing without persistence or logging, provide synthetic educational presets strictly from aggregate class medians in `TAB03`, display the approved non-clinical disclaimer prominently on interactive views, and restrict **Performance** strictly to registered Training-Only 5-Fold CV metrics with an explicit *Held-Out Test Pending* notice until `STEP-042`/`STEP-043`. Use verified local execution (`streamlit run app/app.py`) as the primary reproducible demo route (with optional Streamlit Community Cloud hosting verified separately if used).
+- **Current artifacts:** `src/inference/predictor.py`, `app/app.py`, `app/assets/disclaimer.txt`, `app/requirements_streamlit.txt`, `app/tests/run_app_test_matrix.py`, `tests/test_app_and_inference.py`, `reports/app_tests/app_test_matrix.csv`, `reports/app_tests/s06_app_readiness_report.json`, `docs/app_spec.md`.
+- **Next action:** Push verified S05+S06 artifacts to GitHub, update tracker (`Tue, 08 Dec | Working application`), and have a teammate verify clean-environment launch and review to close G07 PASS.
+- **Due:** Official S06 milestone date 08 Dec 2026.
+- **Blocks:** Marking G07 PASS until peer review and clean second-environment/demo check are recorded.

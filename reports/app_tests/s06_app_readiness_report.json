@@ -1,0 +1,172 @@
+{
+  "report_id": "APP_READINESS_S06",
+  "generated_utc": "2026-12-08T16:03:59.985451+00:00",
+  "git_head_short": "91b07c8",
+  "model_id": "MOD-SVM-TUNE-01",
+  "artifact_filename": "breastwise_selected_pipeline.joblib",
+  "artifact_sha256": "230A42D47A0F5BBAE0224B9A2B0E4251D3B2BF9A9C2FA490DC4344D2A4CFB4AC",
+  "feature_contract_version": "1.0.0",
+  "feature_contract_sha256": "4948443F4B407B38D05111BD7C475FFDB29D651B0E67CC1AA3852C98865F8A09",
+  "score_type": "decision_function (uncalibrated margin)",
+  "operating_threshold": 0.0,
+  "held_out_test_opened": false,
+  "parity_tolerance": 0.0,
+  "ui_parity_abs_diff": 0.0,
+  "environment": {
+    "python_version": "3.14.6",
+    "streamlit_version": "1.68.0",
+    "scikit_learn_version": "1.9.1",
+    "pandas_version": "3.1.1",
+    "numpy_version": "2.5.5",
+    "joblib_version": "1.6.0"
+  },
+  "summary": {
+    "cases_total": 14,
+    "cases_passed": 14,
+    "cases_failed": 0,
+    "all_passed": true
+  },
+  "synthetic_parity_probes": [
+    {
+      "probe_id": "synthetic_benign_median",
+      "direct_class_int": 0,
+      "wrapper_class_int": 0,
+      "direct_score": -2.487065943477689,
+      "wrapper_score": -2.487065943477689,
+      "abs_diff": 0.0,
+      "match": true
+    },
+    {
+      "probe_id": "synthetic_malignant_median",
+      "direct_class_int": 1,
+      "wrapper_class_int": 1,
+      "direct_score": 3.0297024479133228,
+      "wrapper_score": 3.0297024479133228,
+      "abs_diff": 0.0,
+      "match": true
+    },
+    {
+      "probe_id": "synthetic_intermediate_midpoint",
+      "direct_class_int": 1,
+      "wrapper_class_int": 1,
+      "direct_score": 0.2377032605499831,
+      "wrapper_score": 0.2377032605499831,
+      "abs_diff": 0.0,
+      "match": true
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "APP-T01",
+      "category": "Parity & Valid Input",
+      "description": "Three synthetic TAB03 aggregate-median profiles (Benign, Malignant, Midpoint)",
+      "expected_behavior": "Exact class and score match (tolerance 0.0) vs direct frozen pipeline",
+      "observed_outcome": "3 synthetic profiles matched direct pipeline exactly (B=-2.487066, M=3.029702, Mid=0.237703; max_abs_diff=0.0)",
+      "status": "PASS"
+    },
+    {
+      "case_id": "APP-T02",
+      "category": "Parity & Valid Input",
+      "description": "10 training-only WDBC probe rows (held-out test untouched)",
+      "expected_behavior": "Identical predictions and 0.0 max score difference vs direct frozen pipeline",
+      "observed_outcome": "10 training-only rows matched direct pipeline (max_abs_diff=0.0)",
+      "status": "PASS"
+    },
+    {
+      "case_id": "APP-T03",
+      "category": "CSV Upload",
+      "description": "Valid 3-row 30-feature synthetic CSV parsed strictly in memory",
+      "expected_behavior": "Clean parse and 0.0 parity match with direct frozen pipeline",
+      "observed_outcome": "3-row in-memory CSV scored with max_abs_diff=0.0",
+      "status": "PASS"
+    },
+    {
+      "case_id": "APP-T04",
+      "category": "Input Validation",
+      "description": "Missing required feature column (radius_mean dropped)",
+      "expected_behavior": "Raise InputValidationError with clear user-safe message",
+      "observed_outcome": "Rejected cleanly: Feature schema mismatch against the 30-feature WDBC contract. Missing 1 required feature(s): radius_mean.",
+      "status": "PASS"
+    },
+    {
+      "case_id": "APP-T05",
+      "category": "Input Validation",
+      "description": "Unexpected extra column appended",
+      "expected_behavior": "Raise InputValidationError with clear user-safe message",
+      "observed_outcome": "Rejected cleanly: Feature schema mismatch against the 30-feature WDBC contract. Unexpected extra column(s): unexpected_col.",
+      "status": "PASS"
+    },
+    {
+      "case_id": "APP-T06",
+      "category": "Input Validation",
+      "description": "Reordered 30 columns under default strict canonical-order mode",
+      "expected_behavior": "Raise InputValidationError without silent reordering",
+      "observed_outcome": "Rejected cleanly in strict mode: Feature column order does not match the canonical 30-feature contract (position 1: expected 'radius_mean', received 'fractal_dimension_worst'). Align columns in canonical order or explicitly enable named column alignment.",
+      "status": "PASS"
+    },
+    {
+      "case_id": "APP-T07",
+      "category": "Input Validation",
+      "description": "Identifier (id) or target (diagnosis) column present",
+      "expected_behavior": "Raise InputValidationError for both forbidden columns",
+      "observed_outcome": "id: rejected; diagnosis: rejected",
+      "status": "PASS"
+    },
+    {
+      "case_id": "APP-T08",
+      "category": "Input Validation",
+      "description": "Non-numeric string value in predictor column",
+      "expected_behavior": "Raise InputValidationError without silent string coercion",
+      "observed_outcome": "Rejected cleanly: Feature 'texture_mean' must contain strictly numeric values (received non-numeric values / dtype 'object'). Values are never silently coerced.",
+      "status": "PASS"
+    },
+    {
+      "case_id": "APP-T09",
+      "category": "Input Validation",
+      "description": "Missing (NaN) and infinite (+Inf / -Inf) numeric values",
+      "expected_behavior": "Raise InputValidationError without silent imputation",
+      "observed_outcome": "NaN, +Inf, and -Inf all rejected cleanly without silent imputation",
+      "status": "PASS"
+    },
+    {
+      "case_id": "APP-T10",
+      "category": "CSV Upload",
+      "description": "Empty, invalid UTF-8, and malformed CSV payloads",
+      "expected_behavior": "Raise InputValidationError safely in memory",
+      "observed_outcome": "Empty, non-UTF8, and malformed-quote CSV payloads all rejected cleanly",
+      "status": "PASS"
+    },
+    {
+      "case_id": "APP-T11",
+      "category": "Artifact Integrity",
+      "description": "Missing serialized pipeline file",
+      "expected_behavior": "Fail closed with ArtifactIntegrityError; never train on startup",
+      "observed_outcome": "Failed closed cleanly: Frozen model pipeline artifact file is missing. Application will not train on startup.",
+      "status": "PASS"
+    },
+    {
+      "case_id": "APP-T12",
+      "category": "Artifact Integrity",
+      "description": "Corrupted pipeline bytes (SHA-256 mismatch)",
+      "expected_behavior": "Fail closed with ArtifactIntegrityError on hash mismatch",
+      "observed_outcome": "Failed closed cleanly: Frozen model artifact SHA-256 verification failed (expected 230A42D47A0F..., observed D866EDB139A0...). Refusing to run inference on an unverified artifact.",
+      "status": "PASS"
+    },
+    {
+      "case_id": "APP-T13",
+      "category": "Streamlit UI E2E",
+      "description": "Render all 5 views (Home, Predict, Result, Performance, Dataset/About) and run prediction via AppTest",
+      "expected_behavior": "0 exceptions, exact disclaimer, Held-Out Test Pending notice, and 0.0 UI-to-pipeline score parity",
+      "observed_outcome": "All 5 views rendered with 0 exceptions; disclaimer verified; UI vs direct score diff=0.0",
+      "status": "PASS"
+    },
+    {
+      "case_id": "APP-T14",
+      "category": "Streamlit UI Fail-Closed",
+      "description": "Launch Streamlit app against tampered model artifact",
+      "expected_behavior": "Clean st.error integrity message with 0 uncaught exceptions and no retraining",
+      "observed_outcome": "AppTest displayed fail-closed SHA-256 error with 0 uncaught exceptions",
+      "status": "PASS"
+    }
+  ]
+}
