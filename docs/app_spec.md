@@ -54,7 +54,7 @@ Exact non-clinical notice stored in `app/assets/disclaimer.txt` and rendered pro
 
 - **Test matrix evidence:** `reports/app_tests/app_test_matrix.csv` (`14/14` cases `PASS`)
 - **Readiness JSON report:** `reports/app_tests/s06_app_readiness_report.json`
-- **Unit test suite:** `tests/test_app_and_inference.py` (included in full `python -m unittest discover -s tests -v`: `29/29` tests `PASS`)
+- **Unit test suite:** `tests/test_app_and_inference.py` (included in full `python -m unittest discover -s tests -v`: `30/30` tests `PASS`, including both Light and Dark themes)
 - **Direct frozen-pipeline parity (`tolerance = 0.0`):**
   - `synthetic_benign_median` -> `Benign (B)`, margin `-2.487066` (`abs_diff = 0.0`)
   - `synthetic_malignant_median` -> `Malignant (M)`, margin `+3.029702` (`abs_diff = 0.0`)

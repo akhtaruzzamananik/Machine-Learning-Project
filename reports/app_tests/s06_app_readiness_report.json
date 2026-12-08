@@ -1,7 +1,7 @@
 {
   "report_id": "APP_READINESS_S06",
-  "generated_utc": "2026-12-08T16:03:59.985451+00:00",
-  "git_head_short": "91b07c8",
+  "generated_utc": "2026-12-08T17:28:26.114373+00:00",
+  "git_head_short": "b7d35e2",
   "model_id": "MOD-SVM-TUNE-01",
   "artifact_filename": "breastwise_selected_pipeline.joblib",
   "artifact_sha256": "230A42D47A0F5BBAE0224B9A2B0E4251D3B2BF9A9C2FA490DC4344D2A4CFB4AC",

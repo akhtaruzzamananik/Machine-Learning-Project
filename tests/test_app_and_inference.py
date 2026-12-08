@@ -300,6 +300,16 @@ class TestStreamlitAppEndToEnd(unittest.TestCase):
                 else:
                     os.environ["BREASTWISE_ARTIFACT_PATH"] = old_env
 
+    def test_13_dark_mode_toggle_renders_all_views_cleanly(self) -> None:
+        at = AppTest.from_file(str(APP_FILE), default_timeout=30)
+        at.run()
+        self.assertEqual(len(at.exception), 0)
+        at.sidebar.toggle[0].set_value(True).run()
+        self.assertTrue(at.session_state["ui_dark_mode"])
+        for view in ("Home", "Predict", "Result", "Performance", "Dataset / About"):
+            at.sidebar.radio[0].set_value(view).run()
+            self.assertEqual(len(at.exception), 0, msg=f"Dark mode exception on {view}: {at.exception}")
+
 
 if __name__ == "__main__":
     unittest.main()
