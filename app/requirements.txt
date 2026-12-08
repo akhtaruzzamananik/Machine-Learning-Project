@@ -1,0 +1,10 @@
+# Streamlit Community Cloud runtime dependencies for app/app.py
+# Placed inside app/ so Streamlit Community Cloud installs only these 6 lightweight
+# Linux-wheel packages (matching models/frozen/freeze_manifest.json versions exactly).
+# Requires Python >= 3.12 (select Python 3.12, 3.13, or 3.14 in Advanced Settings).
+streamlit==1.68.0
+scikit-learn==1.9.1
+joblib==1.6.0
+pandas==3.1.1
+numpy==2.5.5
+matplotlib==3.11.2

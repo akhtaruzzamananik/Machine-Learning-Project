@@ -40,7 +40,7 @@
 | S05 tables & figures | `reports/tables/TAB09`–`TAB11`; `reports/figures/FIG10`–`FIG12` | Tracked |
 | S06 app specification & readiness docs | `docs/app_spec.md` | Tracked |
 | Hash-verified inference & validation wrapper | `src/inference/` (`__init__.py`, `predictor.py`) | Tracked |
-| Five-view Streamlit educational prototype | `app/app.py`, `app/assets/disclaimer.txt`, `app/requirements_streamlit.txt`, `.streamlit/config.toml` | Tracked |
+| Five-view Streamlit educational prototype | `app/app.py`, `app/assets/disclaimer.txt`, `app/requirements.txt`, `app/requirements_streamlit.txt`, `.streamlit/config.toml` | Tracked |
 | S06 app readiness matrix & JSON report | `app/tests/run_app_test_matrix.py`; `reports/app_tests/app_test_matrix.csv`, `reports/app_tests/s06_app_readiness_report.json` | Tracked |
 | Automated unit, leakage & app tests | `tests/test_wdbc_intake.py`, `tests/test_preprocessing.py`, `tests/test_metrics_and_baselines.py`, `tests/test_s05_tuning_xai_freeze.py`, `tests/test_app_and_inference.py` | Tracked |
 | Environment lock / dependencies | `requirements.txt`, `app/requirements_streamlit.txt` | Tracked |
