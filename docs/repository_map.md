@@ -1,6 +1,6 @@
 # Repository Map — BreastWise AI
 
-**Last updated:** 2026-12-08 (Asia/Dhaka)  
+**Last updated:** 2026-12-10 (Asia/Dhaka)  
 **Policy reference:** `BREASTWISE_RESEARCH_OPERATING_SYSTEM.md` Section 2 & Appendix B
 
 | Canonical OS Artifact | Actual Workspace Path | Git Tracking Status |
@@ -42,5 +42,10 @@
 | Hash-verified inference & validation wrapper | `src/inference/` (`__init__.py`, `predictor.py`) | Tracked |
 | Five-view Streamlit educational prototype | `app/app.py`, `app/assets/disclaimer.txt`, `app/requirements.txt`, `app/requirements_streamlit.txt`, `.streamlit/config.toml` | Tracked |
 | S06 app readiness matrix & JSON report | `app/tests/run_app_test_matrix.py`; `reports/app_tests/app_test_matrix.csv`, `reports/app_tests/s06_app_readiness_report.json` | Tracked |
-| Automated unit, leakage & app tests | `tests/test_wdbc_intake.py`, `tests/test_preprocessing.py`, `tests/test_metrics_and_baselines.py`, `tests/test_s05_tuning_xai_freeze.py`, `tests/test_app_and_inference.py` | Tracked |
-| Environment lock / dependencies | `requirements.txt`, `app/requirements_streamlit.txt` | Tracked |
+| S07 pre-test authorization & final evaluation report (`STEP-042`–`044`) | `docs/final_test_authorization_s07.md`, `docs/final_test_evaluation_s07.md` | Tracked |
+| S07 confirmatory evaluation runner & notebook builder | `src/evaluation/run_s07_final_test.py`, `src/evaluation/build_s07_notebook.py` | Tracked |
+| Kaggle-ready final held-out evaluation notebook | `notebooks/05_final_heldout_evaluation.ipynb` | Tracked |
+| S07 final test report, tables & publication figures | `reports/evaluation/EVAL_FINAL_TEST_S07.json`; `reports/tables/TAB12`–`TAB13`; `reports/figures/FIG13`–`FIG14` | Tracked |
+| Private row-level S07 held-out test predictions | `data/processed/s07_final_test_predictions_private.csv` | **Ignored by Git (`.gitignore`)** |
+| Automated unit, leakage, app & final-eval tests | `tests/test_wdbc_intake.py`, `tests/test_preprocessing.py`, `tests/test_metrics_and_baselines.py`, `tests/test_s05_tuning_xai_freeze.py`, `tests/test_app_and_inference.py`, `tests/test_final_evaluation_s07.py` | Tracked |
+| Environment lock / dependencies | `requirements.txt`, `app/requirements.txt`, `app/requirements_streamlit.txt` | Tracked |

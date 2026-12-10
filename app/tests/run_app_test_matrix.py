@@ -419,7 +419,12 @@ def main() -> None:
 
         at.sidebar.radio[0].set_value("Performance").run()
         assert len(at.exception) == 0, f"Performance exception: {at.exception}"
-        assert "Held-Out Test Pending" in "\n".join(i.value for i in at.info)
+        if predictor.metadata.held_out_test_opened:
+            perf_banner = "\n".join(s.value for s in at.success)
+            assert "Final Confirmatory Held-Out Test Complete" in perf_banner
+            assert "EVAL_FINAL_TEST_S07" in perf_banner
+        else:
+            assert "Held-Out Test Pending" in "\n".join(i.value for i in at.info)
 
         at.sidebar.radio[0].set_value("Dataset / About").run()
         assert len(at.exception) == 0, f"Dataset/About exception: {at.exception}"
@@ -434,7 +439,7 @@ def main() -> None:
             "APP-T13",
             "Streamlit UI E2E",
             "Render all 5 views (Home, Predict, Result, Performance, Dataset/About) and run prediction via AppTest",
-            "0 exceptions, exact disclaimer, Held-Out Test Pending notice, and 0.0 UI-to-pipeline score parity",
+            "0 exceptions, exact disclaimer, strict CV/Held-Out partition notice, and 0.0 UI-to-pipeline score parity",
             case_streamlit_ui_e2e,
         )
     )

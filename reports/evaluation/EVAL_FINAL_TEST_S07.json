@@ -1,0 +1,181 @@
+{
+  "evaluation_id": "EVAL_FINAL_TEST_S07",
+  "generated_utc": "2026-12-10T10:03:35.012587+00:00",
+  "git_head_short": "91afea2",
+  "protocol_id": "EVAL_PROTO_V1",
+  "freeze_id": "FREEZE001",
+  "split_id": "SPLIT001",
+  "partition": "held_out_test_only",
+  "single_confirmatory_run": true,
+  "model_modified_after_test": false,
+  "threshold_modified_after_test": false,
+  "model_id": "MOD-SVM-TUNE-01",
+  "display_name": "Support Vector Machine",
+  "family": "Kernel-based",
+  "preprocessing_branch": "scaled_standard",
+  "estimator_params": {
+    "random_state": 42,
+    "C": 5.0,
+    "class_weight": "balanced",
+    "gamma": 0.01,
+    "kernel": "rbf"
+  },
+  "hashes_verified_pre_test": {
+    "source_sha256": "D606AF411F3E5BE8A317A5A8B652B425AAF0FF38CA683D5327FFFF94C3695F4A",
+    "split_manifest_sha256": "DEE752B21F22A83F1F4C175A84568C7AD87F8BFFE0419EFD2D247BC117A44706",
+    "feature_contract_sha256": "4948443F4B407B38D05111BD7C475FFDB29D651B0E67CC1AA3852C98865F8A09",
+    "artifact_sha256": "230A42D47A0F5BBAE0224B9A2B0E4251D3B2BF9A9C2FA490DC4344D2A4CFB4AC"
+  },
+  "direct_vs_wrapper_parity": {
+    "preds_identical": true,
+    "max_score_abs_diff": 0.0
+  },
+  "test_metrics": {
+    "positive_class": "M (1)",
+    "threshold": 0.0,
+    "score_type": "decision_function (uncalibrated margin)",
+    "n_total": 114,
+    "n_malignant": 42,
+    "n_benign": 72,
+    "tn": 72,
+    "fp": 0,
+    "fn": 1,
+    "tp": 41,
+    "accuracy": 0.991228,
+    "malignant_precision": 1.0,
+    "malignant_recall_sensitivity": 0.97619,
+    "specificity": 1.0,
+    "malignant_f1": 0.987952,
+    "roc_auc": 0.996693
+  },
+  "wilson_95ci": {
+    "accuracy": [
+      0.95198,
+      0.99845
+    ],
+    "malignant_precision": [
+      0.914332,
+      1.0
+    ],
+    "malignant_recall_sensitivity": [
+      0.876788,
+      0.995785
+    ],
+    "specificity": [
+      0.949349,
+      1.0
+    ]
+  },
+  "bootstrap_95ci": {
+    "method": "stratified_nonparametric_percentile",
+    "n_resamples": 2000,
+    "random_seed": 42,
+    "intervals": {
+      "accuracy": {
+        "ci95_low": 0.973684,
+        "ci95_high": 1.0,
+        "boot_mean": 0.991539,
+        "boot_sd": 0.008435,
+        "n_valid_resamples": 2000
+      },
+      "malignant_precision": {
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "boot_mean": 1.0,
+        "boot_sd": 0.0,
+        "n_valid_resamples": 2000
+      },
+      "malignant_recall_sensitivity": {
+        "ci95_low": 0.928571,
+        "ci95_high": 1.0,
+        "boot_mean": 0.977036,
+        "boot_sd": 0.022896,
+        "n_valid_resamples": 2000
+      },
+      "specificity": {
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "boot_mean": 1.0,
+        "boot_sd": 0.0,
+        "n_valid_resamples": 2000
+      },
+      "malignant_f1": {
+        "ci95_low": 0.962963,
+        "ci95_high": 1.0,
+        "boot_mean": 0.988247,
+        "boot_sd": 0.011847,
+        "n_valid_resamples": 2000
+      },
+      "roc_auc": {
+        "ci95_low": 0.988095,
+        "ci95_high": 1.0,
+        "boot_mean": 0.996831,
+        "boot_sd": 0.003409,
+        "n_valid_resamples": 2000
+      }
+    }
+  },
+  "margin_summary": {
+    "benign_min": -4.004941,
+    "benign_median": -2.150099,
+    "benign_max": -0.178203,
+    "malignant_min": -1.015967,
+    "malignant_median": 1.91,
+    "malignant_max": 5.056337
+  },
+  "roc_curve_points": {
+    "fpr": [
+      0.0,
+      0.0,
+      0.0,
+      0.138889,
+      0.138889,
+      1.0
+    ],
+    "tpr": [
+      0.0,
+      0.02381,
+      0.97619,
+      0.97619,
+      1.0,
+      1.0
+    ]
+  },
+  "error_cases_non_identifying": [
+    {
+      "test_pos": 12,
+      "error_type": "False Negative (M predicted B)",
+      "true_label": "M",
+      "predicted_label": "B",
+      "decision_margin": -1.015967,
+      "distance_from_threshold": 1.015967,
+      "top_3_perturbation_drivers": "texture_worst (-0.453); texture_mean (-0.219); symmetry_worst (-0.164)"
+    }
+  ],
+  "training_5fold_cv_reference": {
+    "accuracy_mean": 0.98022,
+    "accuracy_sd": 0.009194,
+    "malignant_precision_mean": 0.982343,
+    "malignant_precision_sd": 0.01613,
+    "malignant_recall_sensitivity_mean": 0.964706,
+    "malignant_recall_sensitivity_sd": 0.024608,
+    "specificity_mean": 0.989474,
+    "specificity_sd": 0.009609,
+    "malignant_f1_mean": 0.973218,
+    "malignant_f1_sd": 0.012597,
+    "roc_auc_mean": 0.996285,
+    "roc_auc_sd": 0.005367
+  },
+  "environment": {
+    "python_version": "3.14.6",
+    "scikit_learn_version": "1.9.1",
+    "pandas_version": "3.1.1",
+    "numpy_version": "2.5.5",
+    "joblib_version": "1.6.0"
+  },
+  "caveats": [
+    "Held-out evaluation covers n_test = 114 records (72 Benign, 42 Malignant) from a single historical 1990s FNA cohort; wide binomial confidence intervals reflect finite sample uncertainty.",
+    "Outputs are uncalibrated RBF-SVM decision_function margins around 0.0, not calibrated clinical cancer probabilities.",
+    "This evaluation does not establish clinical validity, diagnostic safety, or external generalization across institutions or imaging modalities."
+  ]
+}

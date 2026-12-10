@@ -72,7 +72,12 @@ class TestS05TuningXAIFreeze(unittest.TestCase):
             self.skipTest("Frozen artifact not generated yet; run src/models/run_s05_tuning_and_xai.py first.")
 
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-        self.assertFalse(manifest["held_out_test_opened"])
+        self.assertFalse(manifest["selection_rationale"]["held_out_test_used"])
+        if manifest["held_out_test_opened"]:
+            eval_meta = manifest.get("final_evaluation", {})
+            self.assertEqual(eval_meta.get("evaluation_id"), "EVAL_FINAL_TEST_S07")
+            eval_path = REPO_ROOT / eval_meta["eval_report_path"]
+            self.assertTrue(eval_path.is_file())
         self.assertEqual(manifest["predictor_columns"], list(PREDICTOR_COLUMNS))
         self.assertEqual(manifest["positive_class_label"], "M")
         self.assertEqual(manifest["classes_order"], [0, 1])

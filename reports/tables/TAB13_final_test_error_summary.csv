@@ -1,0 +1,2 @@
+test_pos,error_type,true_label,predicted_label,decision_margin,distance_from_threshold,top_3_perturbation_drivers
+12,False Negative (M predicted B),M,B,-1.015967,1.015967,texture_worst (-0.453); texture_mean (-0.219); symmetry_worst (-0.164)

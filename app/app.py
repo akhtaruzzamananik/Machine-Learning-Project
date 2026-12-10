@@ -45,6 +45,7 @@ TABLES_DIR = REPO_ROOT / "reports" / "tables"
 FIGURES_DIR = REPO_ROOT / "reports" / "figures"
 SPLITS_DIR = REPO_ROOT / "reports" / "splits"
 XAI_REPORT_PATH = REPO_ROOT / "reports" / "explainability" / "XAI001_report.json"
+FINAL_EVAL_PATH = REPO_ROOT / "reports" / "evaluation" / "EVAL_FINAL_TEST_S07.json"
 DISCLAIMER_ASSET_PATH = REPO_ROOT / "app" / "assets" / "disclaimer.txt"
 
 TEAM_MEMBERS: list[dict[str, str]] = [
@@ -1993,6 +1994,7 @@ def _render_home_page(
     predictor: BreastWisePredictor,
     manifest_data: dict[str, Any] | None,
     split_summary: dict[str, Any] | None,
+    final_eval: dict[str, Any] | None,
     dark_mode: bool,
 ) -> None:
     t = _theme_tokens(dark_mode)
@@ -2104,14 +2106,32 @@ def _render_home_page(
     st.markdown('<div style="height:0.55rem;"></div>', unsafe_allow_html=True)
     _render_disclaimer_banner(dark_mode)
 
-    test_status = "Evaluated" if predictor.metadata.held_out_test_opened else "Locked"
-    test_sub = (
-        f"n_test = {test_n} &middot; Final Eval Complete"
-        if predictor.metadata.held_out_test_opened
-        else f"n_test = {test_n} &middot; Pending Final Eval"
+    has_final_eval = bool(
+        predictor.metadata.held_out_test_opened
+        and final_eval is not None
+        and isinstance(final_eval.get("test_metrics"), dict)
     )
+    if has_final_eval:
+        ftm = final_eval["test_metrics"]
+        test_card_label = f"Held-Out Test (n={ftm['n_total']})"
+        test_card_icon = "check"
+        test_card_bg = t["tile_emerald_bg"]
+        test_card_fg = t["tile_emerald_fg"]
+        test_status = f"AUC {float(ftm['roc_auc']):.4f}"
+        test_sub = (
+            f"Acc {float(ftm['accuracy']) * 100:.2f}% "
+            f"({int(ftm['tp']) + int(ftm['tn'])}/{int(ftm['n_total'])}) &middot; "
+            f"{int(ftm['fn'])} FN / {int(ftm['fp'])} FP"
+        )
+    else:
+        test_card_label = "Held-Out Test Split"
+        test_card_icon = "lock"
+        test_card_bg = t["tile_amber_bg"]
+        test_card_fg = t["tile_amber_fg"]
+        test_status = "Locked"
+        test_sub = f"n_test = {test_n} &middot; Pending Final Eval"
 
-    st.markdown(
+    _render_html(
         f"""
         <div class="bw-kpi-grid">
             <div class="bw-kpi-card">
@@ -2136,7 +2156,7 @@ def _render_home_page(
             </div>
             <div class="bw-kpi-card">
                 <div class="bw-kpi-head">
-                    <span class="bw-kpi-label">Malignant Recall / F1</span>
+                    <span class="bw-kpi-label">CV Malignant Recall</span>
                     <span class="bw-icon-tile" style="background:{t['tile_emerald_bg']};">
                         {_svg_icon("target", t['tile_emerald_fg'], 15)}
                     </span>
@@ -2146,23 +2166,29 @@ def _render_home_page(
             </div>
             <div class="bw-kpi-card">
                 <div class="bw-kpi-head">
-                    <span class="bw-kpi-label">Held-Out Test Split</span>
-                    <span class="bw-icon-tile" style="background:{t['tile_amber_bg']};">
-                        {_svg_icon("lock", t['tile_amber_fg'], 15)}
+                    <span class="bw-kpi-label">{test_card_label}</span>
+                    <span class="bw-icon-tile" style="background:{test_card_bg};">
+                        {_svg_icon(test_card_icon, test_card_fg, 15)}
                     </span>
                 </div>
                 <div class="bw-kpi-value">{test_status}</div>
                 <div class="bw-kpi-sub">{test_sub}</div>
             </div>
         </div>
-        """,
-        unsafe_allow_html=True,
+        """
     )
-    st.caption(
-        f"Source: `models/frozen/freeze_manifest.json` & `TAB10` "
-        f"(Training-Only 5-Fold Stratified CV, n_train = {train_n}). "
-        f"Held-out test records (n_test = {test_n}) remain unopened until final evaluation."
-    )
+    if has_final_eval:
+        st.caption(
+            f"Source: `models/frozen/freeze_manifest.json`, `TAB10` (Training-Only 5-Fold CV, n_train = {train_n}), "
+            f"and `EVAL_FINAL_TEST_S07` / `TAB12` (Single Confirmatory Held-Out Test, n_test = {test_n}; "
+            "zero post-test model or threshold changes). Partitions remain strictly separated."
+        )
+    else:
+        st.caption(
+            f"Source: `models/frozen/freeze_manifest.json` & `TAB10` "
+            f"(Training-Only 5-Fold Stratified CV, n_train = {train_n}). "
+            f"Held-out test records (n_test = {test_n}) remain unopened until final evaluation."
+        )
 
     st.markdown("### End-to-End Leakage-Safe Pipeline Architecture")
     st.markdown(
@@ -2599,14 +2625,15 @@ def _render_result_page(predictor: BreastWisePredictor, dark_mode: bool) -> None
 def _render_performance_page(
     predictor: BreastWisePredictor,
     split_summary: dict[str, Any] | None,
+    final_eval: dict[str, Any] | None,
     dark_mode: bool,
 ) -> None:
     _render_page_header(
         kicker="Registered Machine-Readable Evaluation Artifacts",
-        title="Model Benchmarks & Registered XAI",
+        title="Model Benchmarks, Final Test & XAI",
         subtitle=(
-            "Cross-validation comparison across eight baseline classifiers, three tuned model families, "
-            "and training-only SHAP & Permutation Importance analyses."
+            "Single confirmatory held-out test results (n_test = 114) kept strictly separate from "
+            "Training-Only 5-Fold CV comparisons across eight baselines, three tuned families, and SHAP XAI."
         ),
     )
     t = _theme_tokens(dark_mode)
@@ -2615,8 +2642,124 @@ def _render_performance_page(
     train_b = (split_summary or {}).get("counts", {}).get("train", {}).get("B", 285)
     train_m = (split_summary or {}).get("counts", {}).get("train", {}).get("M", 170)
     test_n = (split_summary or {}).get("counts", {}).get("test", {}).get("total", 114)
+    test_b = (split_summary or {}).get("counts", {}).get("test", {}).get("B", 72)
+    test_m_cnt = (split_summary or {}).get("counts", {}).get("test", {}).get("M", 42)
 
-    if not predictor.metadata.held_out_test_opened:
+    has_final_eval = bool(
+        predictor.metadata.held_out_test_opened
+        and final_eval is not None
+        and isinstance(final_eval.get("test_metrics"), dict)
+    )
+
+    if has_final_eval:
+        st.success(
+            f"**Final Confirmatory Held-Out Test Complete (`{final_eval.get('evaluation_id', 'EVAL_FINAL_TEST_S07')}`):** "
+            f"The frozen `{predictor.metadata.model_id}` pipeline was evaluated once on the locked held-out test partition "
+            f"(`n_test = {test_n}`: {test_b} Benign, {test_m_cnt} Malignant) at operating threshold `0.0` with "
+            f"**zero post-test model or threshold changes**. Final Held-Out Test (`n_test = {test_n}`) and "
+            f"Training-Only 5-Fold Stratified Cross-Validation (`n_train = {train_n}`) partitions remain strictly separated below."
+        )
+        tab_final, tab_sel, tab_base, tab_xai = st.tabs(
+            [
+                "Final Held-Out Test (TAB12–TAB13)",
+                "Candidate Ranking & Tuning (TAB09–TAB10)",
+                "Eight Baselines Across Six Families (TAB07)",
+                "Global & Local SHAP Explainability (TAB11 / XAI001)",
+            ]
+        )
+        with tab_final:
+            ftm = final_eval["test_metrics"]
+            wci = final_eval.get("wilson_95ci", {})
+            bci = final_eval.get("bootstrap_95ci", {}).get("intervals", {})
+            acc_ci = wci.get("accuracy", [0.0, 0.0])
+            rec_ci = wci.get("malignant_recall_sensitivity", [0.0, 0.0])
+            spec_ci = wci.get("specificity", [0.0, 0.0])
+            auc_b = bci.get("roc_auc", {})
+
+            _render_html(
+                f"""
+                <div class="bw-kpi-grid" style="margin-top:0.35rem;">
+                    <div class="bw-kpi-card">
+                        <div class="bw-kpi-head">
+                            <span class="bw-kpi-label">Held-Out Accuracy</span>
+                            <span class="bw-icon-tile" style="background:{t['tile_sky_bg']};">
+                                {_svg_icon("check", t['tile_sky_fg'], 15)}
+                            </span>
+                        </div>
+                        <div class="bw-kpi-value">{float(ftm['accuracy']) * 100:.2f}%</div>
+                        <div class="bw-kpi-sub">{int(ftm['tp']) + int(ftm['tn'])}/{int(ftm['n_total'])} &middot; Wilson CI [{float(acc_ci[0]):.4f}, {float(acc_ci[1]):.4f}]</div>
+                    </div>
+                    <div class="bw-kpi-card">
+                        <div class="bw-kpi-head">
+                            <span class="bw-kpi-label">Malignant Recall (Sens.)</span>
+                            <span class="bw-icon-tile" style="background:{t['tile_rose_bg']};">
+                                {_svg_icon("target", t['tile_rose_fg'], 15)}
+                            </span>
+                        </div>
+                        <div class="bw-kpi-value">{float(ftm['malignant_recall_sensitivity']) * 100:.2f}%</div>
+                        <div class="bw-kpi-sub">{int(ftm['tp'])}/{int(ftm['n_malignant'])} &middot; Wilson CI [{float(rec_ci[0]):.4f}, {float(rec_ci[1]):.4f}]</div>
+                    </div>
+                    <div class="bw-kpi-card">
+                        <div class="bw-kpi-head">
+                            <span class="bw-kpi-label">Specificity (Benign)</span>
+                            <span class="bw-icon-tile" style="background:{t['tile_emerald_bg']};">
+                                {_svg_icon("shield", t['tile_emerald_fg'], 15)}
+                            </span>
+                        </div>
+                        <div class="bw-kpi-value">{float(ftm['specificity']) * 100:.2f}%</div>
+                        <div class="bw-kpi-sub">{int(ftm['tn'])}/{int(ftm['n_benign'])} &middot; Wilson CI [{float(spec_ci[0]):.4f}, {float(spec_ci[1]):.4f}]</div>
+                    </div>
+                    <div class="bw-kpi-card">
+                        <div class="bw-kpi-head">
+                            <span class="bw-kpi-label">Held-Out ROC-AUC</span>
+                            <span class="bw-icon-tile" style="background:{t['tile_teal_bg']};">
+                                {_svg_icon("performance", t['tile_teal_fg'], 15)}
+                            </span>
+                        </div>
+                        <div class="bw-kpi-value">{float(ftm['roc_auc']):.4f}</div>
+                        <div class="bw-kpi-sub">Boot CI [{float(auc_b.get('ci95_low', 0.0)):.4f}, {float(auc_b.get('ci95_high', 0.0)):.4f}] &middot; {int(ftm['fn'])} FN / {int(ftm['fp'])} FP</div>
+                    </div>
+                </div>
+                """
+            )
+
+            st.subheader("Final Held-Out Test vs. Training 5-Fold CV (TAB12)")
+            tab12 = _load_csv_file(str(TABLES_DIR / "TAB12_final_heldout_test_metrics.csv"))
+            if tab12 is not None:
+                st.dataframe(tab12, width="stretch", hide_index=True)
+                st.caption(
+                    f"Source: `reports/tables/TAB12_final_heldout_test_metrics.csv` & `EVAL_FINAL_TEST_S07` "
+                    f"(Partition: Held-Out Test, n_test = {int(ftm['n_total'])}; TP={int(ftm['tp'])}, FN={int(ftm['fn'])}, "
+                    f"TN={int(ftm['tn'])}, FP={int(ftm['fp'])}; Direct-vs-Wrapper Parity Diff = 0.0)."
+                )
+            else:
+                st.warning("Registered table TAB12 was not found.")
+
+            for fig_name, caption in (
+                (
+                    "FIG13_final_test_confusion_and_roc.png",
+                    "FIG13 — Final Held-Out Confusion Matrix, ROC Curve, and Uncalibrated SVM Margin Separation (n_test = 114).",
+                ),
+                (
+                    "FIG14_cv_vs_final_test_comparison.png",
+                    "FIG14 — Generalization Check: Training-Only 5-Fold CV Mean ± 1 SD (n_train = 455) vs. Final Held-Out Test + 95% CI (n_test = 114).",
+                ),
+            ):
+                fig_path = FIGURES_DIR / fig_name
+                if fig_path.is_file():
+                    st.image(str(fig_path), caption=caption, width="stretch")
+
+            st.subheader("Bounded Non-Identifying Error Summary (TAB13)")
+            tab13 = _load_csv_file(str(TABLES_DIR / "TAB13_final_test_error_summary.csv"))
+            if tab13 is not None and len(tab13) > 0:
+                st.dataframe(tab13, width="stretch", hide_index=True)
+                st.caption(
+                    "Source: `reports/tables/TAB13_final_test_error_summary.csv` (Zero raw WDBC patient IDs exposed; "
+                    "top 3 perturbation drivers computed against frozen StandardScaler training means)."
+                )
+            for caveat in final_eval.get("caveats", []):
+                st.warning(caveat)
+    else:
         st.info(
             f"**Evaluation Partition Notice (Held-Out Test Pending):** All metrics, confusion "
             f"counts, ROC curves, and explainability artifacts displayed below come strictly from "
@@ -2624,14 +2767,13 @@ def _render_performance_page(
             f"{train_b} Benign, {train_m} Malignant). The **Held-Out Test Set** "
             f"(`n_test = {test_n}`) remains locked and unopened until final single-run evaluation."
         )
-
-    tab_sel, tab_base, tab_xai = st.tabs(
-        [
-            "Candidate Ranking & Tuning (TAB09–TAB10)",
-            "Eight Baselines Across Six Families (TAB07)",
-            "Global & Local SHAP Explainability (TAB11 / XAI001)",
-        ]
-    )
+        tab_sel, tab_base, tab_xai = st.tabs(
+            [
+                "Candidate Ranking & Tuning (TAB09–TAB10)",
+                "Eight Baselines Across Six Families (TAB07)",
+                "Global & Local SHAP Explainability (TAB11 / XAI001)",
+            ]
+        )
 
     with tab_sel:
         tab09 = _load_csv_file(str(TABLES_DIR / "TAB09_tuning_before_after_comparison.csv"))
@@ -2998,6 +3140,7 @@ def main() -> None:
 
     manifest_data = _load_json_file(manifest_path_str)
     split_summary = _load_json_file(str(SPLITS_DIR / "SPLIT001_summary.json"))
+    final_eval = _load_json_file(str(FINAL_EVAL_PATH))
 
     with st.sidebar:
         st.markdown(
@@ -3069,13 +3212,13 @@ def main() -> None:
     _render_top_navbar(selected_page, predictor, dark_mode)
 
     if selected_page == "Home":
-        _render_home_page(predictor, manifest_data, split_summary, dark_mode)
+        _render_home_page(predictor, manifest_data, split_summary, final_eval, dark_mode)
     elif selected_page == "Predict":
         _render_predict_page(predictor, dark_mode)
     elif selected_page == "Result":
         _render_result_page(predictor, dark_mode)
     elif selected_page == "Performance":
-        _render_performance_page(predictor, split_summary, dark_mode)
+        _render_performance_page(predictor, split_summary, final_eval, dark_mode)
     else:
         _render_about_page(predictor, split_summary, dark_mode)
 

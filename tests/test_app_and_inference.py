@@ -267,12 +267,19 @@ class TestStreamlitAppEndToEnd(unittest.TestCase):
         self.assertIn(APPROVED_DISCLAIMER, result_markdown)
         self.assertIn("Malignant (M)", result_markdown)
 
-        # Navigate to Performance view — verify Held-Out Test lock notice
+        # Navigate to Performance view — verify partition separation notice
         at.sidebar.radio[0].set_value("Performance").run()
         self.assertEqual(len(at.exception), 0, msg=f"Performance view exception: {at.exception}")
-        perf_infos = "\n".join(i.value for i in at.info)
-        self.assertIn("Held-Out Test Pending", perf_infos)
-        self.assertIn("Training-Only 5-Fold Stratified Cross-Validation", perf_infos)
+        if predictor.metadata.held_out_test_opened:
+            perf_success = "\n".join(s.value for s in at.success)
+            self.assertIn("Final Confirmatory Held-Out Test Complete", perf_success)
+            self.assertIn("EVAL_FINAL_TEST_S07", perf_success)
+            self.assertIn("n_test = 114", perf_success)
+            self.assertIn("Training-Only 5-Fold Stratified Cross-Validation", perf_success)
+        else:
+            perf_infos = "\n".join(i.value for i in at.info)
+            self.assertIn("Held-Out Test Pending", perf_infos)
+            self.assertIn("Training-Only 5-Fold Stratified Cross-Validation", perf_infos)
 
         # Navigate to Dataset / About view — verify provenance and team members
         at.sidebar.radio[0].set_value("Dataset / About").run()
