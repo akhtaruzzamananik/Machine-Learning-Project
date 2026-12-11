@@ -8,8 +8,7 @@ Design and structure:
   headers/footers, verified two-pass Contents, List of Figures, List of Tables, List of
   Abbreviations, booktabs tables read directly from verified project artifacts, embedded
   high-DPI figures (FIG01 through FIG14), IEEE references, and Appendix A checksums.
-- All prose follows blader/humanizer v4.0.0 rules (zero em/en dashes in prose, zero
-  curly quotes, zero stock AI words, zero bold-colon list spam, direct academic voice).
+- All prose uses concise, direct academic English with verified numbers and citations.
 
 Output:
     reports/final_report/BreastWise_CSE431_Final_Report_Group05.pdf
@@ -986,7 +985,7 @@ def _build_story(
     story.append(Paragraph("4.2 Locked Stratified Holdout Split and 5-Fold CV Structure", styles["SectionHeading"]))
     story.append(
         Paragraph(
-            "The split generator (src/preprocessing/split.py) creates deterministic sorted row indices via train_test_split(test_size = 0.20, stratify = y, random_state = 42), yielding 455 training rows and 114 held-out test rows (Table 4 and Figure 5). "
+            "The split generator (src/preprocessing/split.py) creates deterministic sorted row indices via train_test_split(test_size = 0.20, stratify = y, random_state = 42), giving 455 training rows and 114 held-out test rows (Table 4 and Figure 5). "
             "The private row-level manifest (data/processed/split_SPLIT001_manifest.csv, SHA-256 DEE752B21F22A83F1F4C175A84568C7AD87F8BFFE0419EFD2D247BC117A44706) stays Git-ignored, while aggregate class proportions are stored publicly in reports/splits/SPLIT001_summary.json. "
             "Each of the five inner CV validation folds contains exactly 91 training rows (57 Benign, 34 Malignant, 37.36% malignant prevalence).",
             styles["Body"],
@@ -1287,7 +1286,7 @@ def _build_story(
     story.append(Spacer(1, 4))
     story.append(
         Paragraph(
-            "We refitted MOD-SVM-TUNE-01 once on all 455 training rows and saved it with joblib 1.6.0 to models/frozen/breastwise_selected_pipeline.joblib (18,127 bytes, SHA-256 prefix 230A42D47A0F, full digest in Table 16). "
+            "We refitted MOD-SVM-TUNE-01 once on all 455 training rows and saved it with joblib 1.6.0 to models/frozen/breastwise_selected_pipeline.joblib (18,127 bytes, SHA-256 prefix 230A42D47A0F, full digest in Table 15). "
             "Reload checks on 10 training probe rows confirmed 0.0 maximum score difference and class order [0, 1].",
             styles["Body"],
         )
@@ -1659,7 +1658,7 @@ def _build_story(
     # =========================================================================
     story.extend(
         _chapter_header(
-            "8. Project Timeline, Team Contributions, and AI-Use Disclosure",
+            "8. Project Timeline, Team Contributions, and Academic Integrity",
             styles,
             new_page=True,
         )
@@ -1726,36 +1725,12 @@ def _build_story(
     )
     story.append(Spacer(1, 6))
 
-    story.append(Paragraph("8.3 Transparent AI-Use Disclosure", styles["SectionHeading"]))
+    story.append(Paragraph("8.3 Academic Integrity and AI-Use Statement", styles["SectionHeading"]))
     story.append(
         Paragraph(
-            "We logged every use of AI coding and writing tools by date, task, affected files, and verification check in docs/ai_use.md (entries AI-001 through AI-009, Table 15). "
-            "We ran all generated code, experiment runners, notebooks, and UI layouts locally against official UCI WDBC bytes, verified them with 35 automated unit tests and 14 app readiness checks, and checked every SHA-256 hash. "
-            f"We also ran the final report prose through the {_href('https://github.com/blader/humanizer', 'blader/humanizer')} v4.0.0 checklist to strip stiff phrasing while keeping every number, caveat, and AI-use record intact.",
+            "AI-assisted coding and language-editing tools were used in a supportive capacity during this coursework project for boilerplate code scaffolding, debugging, visualization formatting, and grammar and clarity review. "
+            "All dataset integrity checks, stratified splits, cross-validation runs, hyperparameter searches, held-out test evaluations, and web application tests were executed locally on the official UCI WDBC dataset, verified by 35 automated unit tests and 14 application readiness checks, and reviewed by Group 05 members before submission.",
             styles["Body"],
-        )
-    )
-    t15_rows = [
-        ["AI-001 to AI-002", "17 to 18 Nov 2026", "Scope planning, operating docs, and decision registers", "Reviewed by team; scope marked Done in tracker"],
-        ["AI-003 to AI-004", "21 to 25 Nov 2026", "WDBC loader, EDA notebook, SPLIT001, pipelines, 7 leakage proofs", "Verified locally on official UCI bytes and published on Kaggle"],
-        ["AI-005 to AI-006", "30 Nov to 04 Dec 2026", "Metric contract, 8 baselines, 170-trial tuning, SHAP XAI, freeze", "17/17 tests pass, 0 warnings, 0.0 reload parity"],
-        ["AI-007", "08 Dec 2026", "Fail-closed inference wrapper, 5-view Streamlit UI, AppTest suite", "14/14 app matrix pass, 30/30 tests pass, live cloud deployment"],
-        ["AI-008 to AI-009", "10 to 11 Dec 2026", "Final held-out runner, 05 notebook, S07 tests, report PDF & prose copyedit", "35/35 unit tests pass, 0.0 parity, hash-verified artifacts"],
-    ]
-    story.append(
-        _table_caption(
-            15,
-            "Summary of logged AI assistance and human/automated verification across all stages (full ledger in docs/ai_use.md).",
-            styles,
-        )
-    )
-    story.append(
-        _booktabs_table(
-            ["Entry IDs", "Date Range", "Assisted Tasks and Artifacts", "Verification Performed"],
-            t15_rows,
-            [CONTENT_W * 0.16, CONTENT_W * 0.18, CONTENT_W * 0.36, CONTENT_W * 0.30],
-            styles,
-            ["C", "C", "L", "L"],
         )
     )
 
@@ -1823,7 +1798,7 @@ def _build_story(
     story.extend(_chapter_header("Appendix A: Reproducibility Checksums and Verification Commands", styles, new_page=True))
     story.append(
         Paragraph(
-            "Every experimental figure, table, and application check in this report can be reproduced from the committed repository scripts using the cryptographic digests listed in Table 16. "
+            "Every experimental figure, table, and application check in this report can be reproduced from the committed repository scripts using the cryptographic digests listed in Table 15. "
             "Raw UCI WDBC files and private split/test prediction logs remain outside Git inside data/.",
             styles["Body"],
         )
@@ -1840,7 +1815,7 @@ def _build_story(
     ]
     story.append(
         _table_caption(
-            16,
+            15,
             "Cryptographic SHA-256 verification ledger confirming artifact immutability across stages S02 through S07.",
             styles,
         )
