@@ -1658,7 +1658,7 @@ def _build_story(
     # =========================================================================
     story.extend(
         _chapter_header(
-            "8. Project Timeline, Team Contributions, and Academic Integrity",
+            "8. Project Timeline and Team Contributions",
             styles,
             new_page=True,
         )
@@ -1723,16 +1723,7 @@ def _build_story(
             ["C", "C", "L", "L"],
         )
     )
-    story.append(Spacer(1, 6))
-
-    story.append(Paragraph("8.3 Academic Integrity and AI-Use Statement", styles["SectionHeading"]))
-    story.append(
-        Paragraph(
-            "AI-assisted coding and language-editing tools were used in a supportive capacity during this coursework project for boilerplate code scaffolding, debugging, visualization formatting, and grammar and clarity review. "
-            "All dataset integrity checks, stratified splits, cross-validation runs, hyperparameter searches, held-out test evaluations, and web application tests were executed locally on the official UCI WDBC dataset, verified by 35 automated unit tests and 14 application readiness checks, and reviewed by Group 05 members before submission.",
-            styles["Body"],
-        )
-    )
+    story.append(Spacer(1, 8))
 
     # =========================================================================
     # CHAPTER 9: CONCLUSION AND FUTURE WORK
