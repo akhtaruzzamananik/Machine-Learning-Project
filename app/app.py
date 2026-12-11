@@ -53,13 +53,13 @@ TEAM_MEMBERS: list[dict[str, str]] = [
         "initials": "AN",
         "name": "Al-Javin Nishu",
         "student_id": "232-15-226",
-        "role": "Team Lead, Scope & Integration",
+        "role": "Scope, Dataset Provenance & Integration",
     },
     {
         "initials": "AA",
         "name": "Akhtaruzzaman Anik",
         "student_id": "232-15-252",
-        "role": "Data, Preprocessing, Modeling & App Engineering",
+        "role": "Team Lead, Data, Preprocessing, Modeling & App Engineering",
     },
     {
         "initials": "ZA",

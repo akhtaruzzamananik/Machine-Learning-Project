@@ -47,5 +47,7 @@
 | Kaggle-ready final held-out evaluation notebook | `notebooks/05_final_heldout_evaluation.ipynb` | Tracked |
 | S07 final test report, tables & publication figures | `reports/evaluation/EVAL_FINAL_TEST_S07.json`; `reports/tables/TAB12`–`TAB13`; `reports/figures/FIG13`–`FIG14` | Tracked |
 | Private row-level S07 held-out test predictions | `data/processed/s07_final_test_predictions_private.csv` | **Ignored by Git (`.gitignore`)** |
+| Live Streamlit app verification screenshots | `reports/app_screenshots/APP01`–`APP07` | Tracked |
+| CSE431 Final Report PDF builder & local deliverable | `src/reporting/build_final_report_pdf.py`; `reports/final_report/BreastWise_CSE431_Final_Report_Group05.pdf` | Script tracked; **PDF kept local (excluded per PDF policy)** |
 | Automated unit, leakage, app & final-eval tests | `tests/test_wdbc_intake.py`, `tests/test_preprocessing.py`, `tests/test_metrics_and_baselines.py`, `tests/test_s05_tuning_xai_freeze.py`, `tests/test_app_and_inference.py`, `tests/test_final_evaluation_s07.py` | Tracked |
 | Environment lock / dependencies | `requirements.txt`, `app/requirements.txt`, `app/requirements_streamlit.txt` | Tracked |
